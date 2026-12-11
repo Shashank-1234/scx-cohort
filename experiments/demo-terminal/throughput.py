@@ -5,6 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/'harness'))
 import p10,p05,lib,final_support as final
+from view_trace import display_arm
 
 def metrics(a,b):
  dt=(b['t_ns']-a['t_ns'])/1e9;out={'elapsed_s':dt,'snapshot_width_ns':max(a['snapshot_width_ns'],b['snapshot_width_ns'])}
@@ -21,7 +22,7 @@ def metrics(a,b):
 
 def show(arm,t,m):
  cpu=f"{m['worker_share']*100:5.1f}% {m['comp_share']*100:5.1f}%" if m['service_valid'] else '  N/A    N/A '
- print(f"{arm:6} {t:4.1f}s  {cpu}   {m['rounds_per_s']:10.0f}   {m['useful_iters_per_s']/1e9:7.4f}   {m['competitor_iters_per_s']/1e9:7.4f}  {m['useful_per_cpu_s']/1e9:7.4f}"+(' [wide CPU read]' if not m['service_valid'] else ''),flush=True)
+ print(f"{display_arm(arm):10} {t:4.1f}s  {cpu}   {m['rounds_per_s']:10.0f}   {m['useful_iters_per_s']/1e9:7.4f}   {m['competitor_iters_per_s']/1e9:7.4f}  {m['useful_per_cpu_s']/1e9:7.4f}"+(' [wide CPU read]' if not m['service_valid'] else ''),flush=True)
 
 def run(out):
  os.sched_setaffinity(0,{0});out=Path(out);out.mkdir()
@@ -30,7 +31,7 @@ def run(out):
  final.verify(types.SimpleNamespace(**vars(a),final_block='aligned-spin'))
  print('Linux',os.uname().release,' | corrected SHA256',final.sha(a.corrected_binary),flush=True)
  print('IDENTICAL arms: four spin-barrier workers + four CPU competitors; affinity1-4;10140 iters/round; 2s warmup+6s untraced. Controller/loader/monitor/main threads CPU0.',flush=True)
- print('arm     time     W CPU  C CPU     rounds/s     W Giter/s C Giter/s W Giter/CPU-s',flush=True)
+ print('scheduler   time     W CPU  C CPU     rounds/s     W Giter/s C Giter/s W Giter/CPU-s',flush=True)
  # Benchmarks must first give their workers the pool affinity. As soon as
  # readiness is observed, rebind just the main/join TID before warmup begins.
  BaseShm=lib.Shm
@@ -64,7 +65,7 @@ def run(out):
          mask=sorted(os.sched_getaffinity(int(td.name)));assert mask==[0];loaders.append({'tid':int(td.name),'affinity':mask})
       except (FileNotFoundError,ProcessLookupError,PermissionError):pass
     affinities.append({'controller':os.getpid(),'controller_affinity':sorted(os.sched_getaffinity(0)),'benchmark_mains':{role:{'tid':p.pid,'affinity':sorted(os.sched_getaffinity(p.pid))} for role,p in procs.items()},'workers':{role:[{'tid':t,'affinity':sorted(os.sched_getaffinity(t))} for t in first[role+'_tids']] for role in procs},'loader_threads':loaders})
-    print('ACTIVE',arm,lib.sched_ext_state(),'; affinity verification PASS',flush=True)
+    print('ACTIVE',display_arm(arm),lib.sched_ext_state(),'; affinity verification PASS',flush=True)
     def live():
      os.sched_setaffinity(0,{0});previous=first
      try:

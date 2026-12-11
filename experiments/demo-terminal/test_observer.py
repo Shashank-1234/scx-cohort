@@ -25,7 +25,10 @@ class Observer(unittest.TestCase):
    at=(m.begin+m.end)//2;before=m.metrics(at)
    for speed in [.01,.05,2]:
     for width in [20,84]:
-     self.assertIn('not instantaneous live',m.frame(at,width,13_000_000,speed=speed))
+     frame=m.frame(at,width,13_000_000,speed=speed)
+     self.assertIn('not instantaneous live',frame)
+     self.assertNotIn('Ctick',frame);self.assertNotIn('ctick',frame)
+     if m.meta['arm']=='ctick':self.assertIn('scx_cohort',frame)
      self.assertEqual(m.metrics(at),before)
  def test_loss_is_rejected_before_playback(self):
   with tempfile.TemporaryDirectory(prefix='observer-loss-') as d:

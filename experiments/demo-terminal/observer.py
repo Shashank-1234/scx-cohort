@@ -2,6 +2,7 @@
 """ANSI playback of validated demo switches. Display time is never a metric clock."""
 import bisect,json,math,os,select,shutil,sys,time
 from pathlib import Path
+from view_trace import display_arm
 
 CPUS=('1','2','3','4')
 COLORS={'W':'\033[38;5;208m','C':'\033[36m','o':'\033[33m','.':'\033[90m',':':'\033[37m',' ':'\033[0m'}
@@ -67,7 +68,7 @@ class Playback:
         m=self.metrics(at);left=at-window_ns
         paint=lambda ch:COLORS[ch]+ch+RESET if color else ch
         out=['KERNEL TRACE PLAYBACK — not instantaneous live execution',
-             f"Demo capture: {self.meta['arm']} | {Path(self.capture).parents[3].name if len(Path(self.capture).parents)>3 else ''}/{Path(self.capture).parent.name}/{Path(self.capture).name}",
+             f"Demo capture: {display_arm(self.meta['arm'])} | run={Path(self.capture).parents[3].name if len(Path(self.capture).parents)>3 else ''} | group={Path(self.capture).parent.name}",
              'Validated switches | common clock / loss / CPU state / occupancy PASS',
              f"{'END' if at==self.end else 'PAUSED' if paused else 'PLAYING'} | rate={speed:g} trace s / wall s | SPACE pause/resume | n step | q next capture",
              f"Original trace elapsed: {m['trace_elapsed_ns']/1e6:10.3f} ms / {(self.end-self.begin)/1e6:.3f} ms",
@@ -130,5 +131,5 @@ def play(model,color=False,speed=.05,wall_limit=60,paused=False):
         if old is not None:termios.tcsetattr(fd,termios.TCSADRAIN,old)
         sys.stdout.write(RESET+'\033[?25h\033[?1049l');sys.stdout.flush()
     summary={'status':reason,'wall_s':time.monotonic()-started,'cursor_ns':at,'steps':steps,'pauses':pauses,**model.metrics(at)}
-    print(f"Playback {model.meta['arm']}: {reason}, {summary['trace_elapsed_ns']/1e6:.3f}ms original trace, exact accumulated overlap {summary['all_four_overlap_ns']/1e6:.3f}ms, {summary['wall_s']:.2f}s wall.")
+    print(f"Playback {display_arm(model.meta['arm'])}: {reason}, {summary['trace_elapsed_ns']/1e6:.3f}ms original trace, exact accumulated overlap {summary['all_four_overlap_ns']/1e6:.3f}ms, {summary['wall_s']:.2f}s wall.")
     return summary

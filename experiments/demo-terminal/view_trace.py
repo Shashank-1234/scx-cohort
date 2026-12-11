@@ -3,6 +3,9 @@
 import argparse,importlib.util,json,sys
 from pathlib import Path
 
+def display_arm(arm):
+ return {'Ctick':'scx_cohort','ctick':'scx_cohort','E':'EEVDF','eevdf':'EEVDF'}.get(arm,arm)
+
 def cell(intervals,lo,hi,workers,competitors):
  totals={'W':0,'C':0,'.':0}
  for z in intervals:
@@ -19,7 +22,7 @@ def load_capture(path,checker):
 
 def render(path,checker,color=False):
  p=Path(path);result,meta=load_capture(p,checker)
- print(f"\nACTUAL TRACE: {meta['arm']}  capture={p.parent.name}/{p.name}")
+ print(f"\nACTUAL TRACE: {display_arm(meta['arm'])}  capture group={p.parent.name}")
  print('Clock PASS | zero required loss | known CPU states | occupancy invariants PASS')
  print('First80ms from marked analysis boundary; 1ms cells: W worker, C competitor, : mixed, . other/idle')
  print('      0         10        20        30        40        50        60        70     80ms')
