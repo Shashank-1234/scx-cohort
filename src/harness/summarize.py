@@ -348,4 +348,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if json.load(open(os.path.join(sys.argv[1], "spec.json"))).get("measurement_schema") == "cg-service-v1":
+        # -I removes script-dir imports; load this sibling explicitly for offline replay.
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("cg_service", Path(__file__).with_name("cg_service.py"))
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        module.summarize(sys.argv[1])
+    else:
+        main()

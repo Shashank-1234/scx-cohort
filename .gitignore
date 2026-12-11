@@ -1,4 +1,4 @@
-# Allowlist: git holds only the code needed to build and run scx_cohort, plus the root README.
+# Allowlist: git holds only the code needed to build and run scx_cohort, plus minimal root/demo READMEs.
 # Everything else in this folder (docs, notes, experiments, data, figures, proposals, archive,
 # agent files) stays on the local machine only.
 
@@ -25,3 +25,12 @@
 ._*
 __pycache__/
 *.pyc
+
+# Demo source only; captures, logs, reports and local guides stay ignored.
+!/experiments/
+/experiments/*
+!/experiments/demo-terminal/
+/experiments/demo-terminal/*
+!/experiments/demo-terminal/*.py
+!/experiments/demo-terminal/*.sh
+!/experiments/demo-terminal/README.md

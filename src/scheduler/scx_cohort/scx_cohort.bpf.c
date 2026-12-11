@@ -68,6 +68,8 @@ struct {
 
 struct task_ctx {
 	u64 wake_ts;
+	u64 runtime_start;
+	bool runtime_valid;
 };
 
 struct {
@@ -402,6 +404,15 @@ void BPF_STRUCT_OPS(cohort_running, struct task_struct *p)
 	u64 now = scx_bpf_now();
 	bool pool = is_pool(p);
 	u8 cls = pool ? CLS_POOL : CLS_TENANT;
+	struct task_ctx *tctx;
+
+	tctx = bpf_task_storage_get(&task_ctx_stor, p, 0, BPF_LOCAL_STORAGE_GET_F_CREATE);
+	if (!tctx) {
+		scx_bpf_error("runtime baseline allocation failed");
+		return;
+	}
+	tctx->runtime_start = p->se.sum_exec_runtime;
+	tctx->runtime_valid = true;
 
 	if (time_before(vtime_now, p->scx.dsq_vtime))
 		vtime_now = p->scx.dsq_vtime;
@@ -435,7 +446,7 @@ void BPF_STRUCT_OPS(cohort_running, struct task_struct *p)
 		}
 
 		if (debug_printk && (__sync_fetch_and_add(&nr_debug, 1) % 200) == 0)
-			bpf_printk("scx_cohort: running pool task pid=%d cpu=%d gang_window=%d co_run_ms=%llu",
+			bpf_printk("scx_cohort: running gang worker pid=%d cpu=%d gang_window=%d co_run_ms=%llu",
 				   p->pid, cpu, in_gang(now), co_ns / 1000000);
 	}
 
@@ -461,7 +472,22 @@ void BPF_STRUCT_OPS(cohort_stopping, struct task_struct *p, bool runnable)
 	s32 cpu = scx_bpf_task_cpu(p);
 	u64 now = scx_bpf_now();
 
-	p->scx.dsq_vtime += (SCX_SLICE_DFL - p->scx.slice) * 100 / p->scx.weight;
+	struct task_ctx *tctx;
+	u64 runtime;
+
+	tctx = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
+	if (!tctx || !tctx->runtime_valid) {
+		scx_bpf_error("missing runtime baseline");
+		return;
+	}
+	runtime = p->se.sum_exec_runtime;
+	if (runtime < tctx->runtime_start) {
+		scx_bpf_error("runtime baseline went backwards");
+		return;
+	}
+	/* Slice caps, expiry and preemption do not measure time actually run. */
+	p->scx.dsq_vtime += (runtime - tctx->runtime_start) * 100 / p->scx.weight;
+	tctx->runtime_valid = false;
 
 	if (cpu_class[cidx(cpu)] == CLS_POOL) {
 		if (nrun == pool_size && now > co_start)

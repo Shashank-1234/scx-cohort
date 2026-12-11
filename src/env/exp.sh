@@ -19,6 +19,12 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ); [[ $mode == smoke ]] && stamp+=_smoke; [[ -n $
 name=$(basename "$E")
 remote=/opt/gangsched/results/$name/$stamp
 ldir=$root/$E/results/$stamp
+if [[ -n ${FINAL_RUN_ID:-} ]]; then
+  [[ $FINAL_RUN_ID =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
+  remote=/opt/gangsched/results/final/$FINAL_RUN_ID/block3-cg
+  ldir=$root/experiments/final/results/$FINAL_RUN_ID/block3-cg
+  [[ ! -e $ldir ]] || { echo 'STOP: final destination exists'; exit 2; }
+fi
 mkdir -p "$ldir"
 exec > >(tee -a "$ldir/exp.log") 2>&1
 G() { bash guest.sh "$@"; }
@@ -26,7 +32,7 @@ hostlog() { echo "$(date -u +%FT%TZ) $1 loadavg=$(sysctl -n vm.loadavg | tr -d '
 
 batches=$(python3 -I -c "import json,sys; print(' '.join(b['name'] for b in json.load(open(sys.argv[1]))['batches']))" "$root/$E/spec.json")
 echo "== $name $stamp mode=$mode batches: $batches"
-echo "== results: $E/results/$stamp"
+if [[ -n ${FINAL_RUN_ID:-} ]]; then echo "== results: $ldir"; else echo "== results: $E/results/$stamp"; fi
 bash sync.sh
 G sudo make -s -C /opt/gangsched/src/bench OUT=/opt/gangsched/bin/p05
 G sudo test -x /opt/gangsched/bin/scx_cohort -a -x /opt/gangsched/bin/scx_simple || { echo "STOP: build scx_simple and scx_cohort first (make simple-build cohort-build)" >&2; exit 20; }
@@ -52,7 +58,7 @@ finish() {
   local k; k=$(G systemctl is-active k3s)
   if [[ $k3s_at_start == active && $k != active ]]; then echo "== k3s was active at start, now $k: starting it"; G sudo systemctl start k3s; fi
   hostlog "end rc=$rc k3s=$(G systemctl is-active k3s) sched_ext=$(G cat /sys/kernel/sched_ext/state)"
-  bash pull.sh "$remote" "$root/$E/results" > /dev/null && echo "== pulled raw results" || echo "WARN: pull failed; rerun: bash src/env/pull.sh $remote $E/results"
+  bash pull.sh "$remote" "$(dirname "$ldir")" > /dev/null && echo "== pulled raw results" || echo "WARN: pull failed; rerun: bash src/env/pull.sh $remote $E/results"
   python3 -I "$root/src/harness/summarize.py" "$ldir" || echo "WARN: summary failed"
   echo "== end: rc=$rc interrupted=$interrupted failed_batches=${failed:-none}; results in $E/results/$stamp"
 }

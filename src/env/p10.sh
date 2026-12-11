@@ -11,6 +11,10 @@ mode=${1:-run}
 reps=${REPS:-3}; seed=${SEED:-$(date +%s)}
 [[ $mode == smoke ]] && reps=1
 set_=${SET:-main}
+if [[ $set_ == final ]]; then
+  exec python3 final_synthetic.py "$mode"
+fi
+[[ $set_ == main || $set_ == skew ]] || { echo 'unknown SET' >&2; exit 2; }
 if [[ $set_ == skew ]]; then
   # P10-02: label the run by the guest's actual boot option, so on/off runs can't be confused
   st=0; bash guest.sh grep -qw skew_tick=1 /proc/cmdline && st=1

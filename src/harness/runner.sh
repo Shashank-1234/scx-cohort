@@ -10,6 +10,21 @@
 set -euo pipefail
 spec=${1:?spec} batch=${2:?batch} out=${3:?outdir} mode=${4:?run|smoke}
 [[ $mode == run || $mode == smoke ]] || { echo "mode must be run or smoke" >&2; exit 2; }
+# Explicit opt-in keeps historical P10-04 acquisition/replay unchanged.
+if python3 -I -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("measurement_schema") != "cg-service-v1")' "$spec"; then
+  # Keep this Bash PID so exp.sh's existing stop_guest signal path still works.
+  accounting_pid=
+  accounting_stop() {
+    trap '' INT TERM HUP PIPE
+    [[ -z $accounting_pid ]] || kill -INT "$accounting_pid" 2>/dev/null || true
+    wait "$accounting_pid" 2>/dev/null || true
+    exit 130
+  }
+  trap accounting_stop INT TERM HUP PIPE
+  python3 /opt/gangsched/src/harness/cg_service.py "$spec" "$batch" "$out" "$mode" & accounting_pid=$!
+  accounting_rc=0; wait "$accounting_pid" || accounting_rc=$?
+  exit "$accounting_rc"
+fi
 H=/opt/gangsched/src/harness; G=/opt/gangsched/bin; W=/opt/gangsched/workloads
 OURS="/opt/gangsched/(bin|workloads)/"
 SHM=/dev/shm/exp_comp

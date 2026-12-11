@@ -5,7 +5,7 @@
 SHELL := /bin/bash
 .NOTPARALLEL:
 .DEFAULT_GOAL := vm
-.PHONY: help exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run
+.PHONY: help exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity cohort-trace p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run
 
 ##@ Experiments (shared runner, src/harness/RUNNER.md)
 exp:             ## run experiments/<dir>/spec.json: make exp E=experiments/<dir> [SMOKE=1]; results in <dir>/results/<UTC>/
@@ -35,9 +35,13 @@ scheduler-stop:
 	bash guest.sh sudo bash /opt/gangsched/src/env/guest/scheduler.sh stop
 cohort-build:    ## build scx_cohort in the v6.17 sched_ext tree (after sync + simple-build)
 	bash sync.sh && bash run.sh cohort-build
-cohort-sanity:   ## load scx_cohort 10 s with debug printk + pool workload; prints callback lines (screenshot)
+cohort-sanity:   ## load scx_cohort 10 s with debug printk + gang workload; prints callback lines (screenshot)
 	bash guest.sh sudo make -s -C /opt/gangsched/src/bench OUT=/opt/gangsched/bin/p05
 	bash run.sh cohort-sanity
+cohort-trace:    ## correctness check: sched_switch trace under EEVDF and scx_cohort (Ctick); prints window invariants
+	bash sync.sh
+	bash guest.sh sudo make -s -C /opt/gangsched/src/bench OUT=/opt/gangsched/bin/p05
+	bash run.sh cohort-trace
 skewtick-on:     ## add skew_tick=1 to the VM's boot options (grub drop-in), restart the VM, verify tick phases
 	bash run.sh skewtick on
 	limactl stop ebpf-gang-sched && limactl start --tty=false ebpf-gang-sched

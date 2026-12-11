@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Load scx_cohort with debug printk on CPUs 1-4, run the barrier pool + competitors 10 s,
-# show the callback's trace_pipe lines (progress-report screenshot), the stats, then unload.
+# Load scx_cohort with debug printk on CPUs 1-4, run the gang (barrier workers) + tenants 10 s,
+# show the callback's trace_pipe lines (progress-report screenshot), then unload.
+# Output is kept short on purpose (one screen); full stats stay in $out/stats.jsonl.
 # Run in guest as root after sync + cohort-build + p05 bench build (make -C /opt/gangsched/src/bench).
 #
 # Safe to rerun and to interrupt:
@@ -38,7 +39,7 @@ cleanup() {
   set +e
   stop_all
   say "== state after unload: $(state)"
-  say "== kernel messages"; dmesg | grep -i sched_ext | tail -5 2>/dev/null
+  say "== kernel messages"; dmesg | grep -i sched_ext | tail -2 2>/dev/null
   left=$(pgrep -fc "$G/" || true)
   [[ ${left:-0} == 0 ]] && say "== clean: no processes of ours left" || say "WARN: $left process(es) of ours still running; run: make sweep"
 }
@@ -58,6 +59,7 @@ iters=$(python3 -c "import json;print(json.load(open('/opt/gangsched/results/cal
 timeout 15 cat "$TP" > "$out/trace_pipe.txt" 2>/dev/null < /dev/null & TPID=$!
 "$S" -d -m 1-4 -G 10000 -T 10000 -b -k -o "$out/stats.jsonl" > "$out/loader.out" 2> "$out/loader.err" < /dev/null & SPID=$!
 for _ in $(seq 1 40); do [[ $(state) == enabled ]] && break; sleep 0.25; done
+say "== VM: $(hostname) (Lima)  kernel $(uname -r)  $(nproc) vCPUs"
 say "== state: $(state)  ops: $(cat /sys/kernel/sched_ext/root/ops 2>/dev/null || cat /sys/kernel/sched_ext/root_ops)"
 [[ $(state) == enabled ]] || { say "FAIL: not enabled"; cat "$out/loader.err"; exit 1; }
 "$B/competitor" --threads 4 --cpus 1-4 --shm /dev/shm/cs_comp > "$out/competitor.out" 2>&1 < /dev/null & CPID=$!
@@ -65,9 +67,8 @@ say "== state: $(state)  ops: $(cat /sys/kernel/sched_ext/root/ops 2>/dev/null |
 sleep 10
 
 say "== loader"; cat "$out/loader.err"
-say "== last stats"; tail -1 "$out/stats.jsonl"
 # Unload before reading the trace so the last lines are flushed; the rest is cleaned up on exit.
 kill -INT "$SPID" 2>/dev/null || true; wait "$SPID" 2>/dev/null || true
 sleep 1; kill "$TPID" 2>/dev/null || true
-say "== scx_cohort callback messages (trace_pipe, first 8)"; { grep scx_cohort "$out/trace_pipe.txt" || true; } | sed -n 1,8p
-if grep -q 'scx_cohort: running pool task' "$out/trace_pipe.txt"; then say "PASS: scx_cohort callback ran (see lines above)"; else say "WARN: no callback lines captured"; fi
+say "== scx_cohort callback messages (trace_pipe, first 4)"; { grep scx_cohort "$out/trace_pipe.txt" || true; } | sed -n 1,4p
+if grep -q 'scx_cohort: running gang worker' "$out/trace_pipe.txt"; then say "PASS: scx_cohort callback ran (see lines above)"; else say "WARN: no callback lines captured"; fi

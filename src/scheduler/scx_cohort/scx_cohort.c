@@ -221,7 +221,7 @@ int main(int argc, char **argv)
 	}
 
 	link = SCX_OPS_ATTACH(skel, cohort_ops, scx_cohort);
-	fprintf(stderr, "scx_cohort attached: windows=%d G=%lluus T=%lluus bkick=%d wkick=%d comm=\"%s\" tgids=%d pool=%u mask=0x%llx\n",
+	fprintf(stderr, "scx_cohort attached: windows=%d G=%lluus T=%lluus bkick=%d wkick=%d comm=\"%s\" tgids=%d gang=%u mask=0x%llx\n",
 		windows, (unsigned long long)g_us, (unsigned long long)t_us, bkick, wkick, comm, ntgid, pool_n, (unsigned long long)mask);
 
 	while (!exit_req && !UEI_EXITED(skel, uei)) {

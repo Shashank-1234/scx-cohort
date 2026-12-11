@@ -26,3 +26,16 @@ wl_meta() {
   echo "flags: $(grep -E '^(FC|FFLAGS)\s*=' $WL_ROOT/make.def | tr '\n' ' ')"
   echo "libgomp: $(ldd "$WL_BIN" | grep gomp | sed 's/ (0x.*//')"
 }
+
+# Opt-in service schema: return a direct-exec command. Configuration subprocess
+# runs before measurement; no shell/taskset/timeout supervisor is charged to CG.
+wl_service_config() {
+  python3 -I - "$WL_BIN" "$WL_POLICY" "${P_threads:-4}" <<'PY'
+import hashlib,json,pathlib,sys
+binary,policy,threads=sys.argv[1:]
+print(json.dumps({'argv':[binary], 'comm':pathlib.Path(binary).name,
+                  'binary_sha256':hashlib.sha256(pathlib.Path(binary).read_bytes()).hexdigest(),
+                  'env':dict(OMP_NUM_THREADS=threads, **({'OMP_WAIT_POLICY':policy} if policy!='default' else {})),
+                  'unset_env':['OMP_WAIT_POLICY'] if policy=='default' else []}))
+PY
+}
