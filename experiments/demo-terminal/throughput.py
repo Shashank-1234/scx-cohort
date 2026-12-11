@@ -22,7 +22,7 @@ def metrics(a,b):
 
 def show(arm,t,m):
  cpu=f"{m['worker_share']*100:5.1f}% {m['comp_share']*100:5.1f}%" if m['service_valid'] else '  N/A    N/A '
- print(f"{display_arm(arm):10} {t:4.1f}s  {cpu}   {m['rounds_per_s']:10.0f}   {m['useful_iters_per_s']/1e9:7.4f}   {m['competitor_iters_per_s']/1e9:7.4f}  {m['useful_per_cpu_s']/1e9:7.4f}"+(' [wide CPU read]' if not m['service_valid'] else ''),flush=True)
+ print(f"{display_arm(arm):10} {t:4.1f}s  {cpu}   {m['rounds_per_s']:10.0f}   {m['competitor_iters_per_s']/1e9:9.4f}"+(' [wide CPU read]' if not m['service_valid'] else ''),flush=True)
 
 def run(out):
  os.sched_setaffinity(0,{0});out=Path(out);out.mkdir()
@@ -31,8 +31,8 @@ def run(out):
  final.verify(types.SimpleNamespace(**vars(a),final_block='aligned-spin'))
  print('Linux',os.uname().release,' | corrected SHA256',final.sha(a.corrected_binary),flush=True)
  print('IDENTICAL arms: four spin-barrier workers + four CPU competitors; affinity1-4;10140 iters/round; 2s warmup+6s untraced. Controller/loader/monitor/main threads CPU0.',flush=True)
- print('Columns: W CPU / C CPU = share of the 4 CPUs used by workers / competitors.  rounds/s = barrier rounds the workers finish (useful work).',flush=True)
- print('scheduler   time     W CPU  C CPU     rounds/s     W Giter/s C Giter/s W Giter/CPU-s',flush=True)
+ print('Columns: W CPU / C CPU = share of the 4 CPUs used by workers / competitors.  rounds/s = barrier rounds completed by the workers per second.  C Giter/s = competitor loop iterations per second (billions).',flush=True)
+ print('scheduler   time     W CPU  C CPU     rounds/s   C Giter/s',flush=True)
  # Benchmarks must first give their workers the pool affinity. As soon as
  # readiness is observed, rebind just the main/join TID before warmup begins.
  BaseShm=lib.Shm
