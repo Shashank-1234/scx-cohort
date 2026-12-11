@@ -16,22 +16,24 @@ cleanup(){
  cmp k3s.before k3s.after || rc=1
  [[ $(cat /sys/kernel/sched_ext/state) == disabled ]] || rc=1
  echo "CLEANUP rc=$rc state=$(cat /sys/kernel/sched_ext/state) boot/services/root-events unchanged"
+ echo "LIVE KERNEL CHECK  /sys/kernel/sched_ext/state = $(cat /sys/kernel/sched_ext/state)  (scx_cohort unloaded)"
  exit "$rc"
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 [[ $(cat /sys/kernel/sched_ext/state) == disabled ]]
-echo '=== 1. IDENTICAL WORKLOADS / LIVE UNTRACED SERVICE AND WORK ==='
+echo "LIVE KERNEL CHECK  $(uname -r)  /sys/kernel/sched_ext/state = $(cat /sys/kernel/sched_ext/state)  (stock scheduler active)"
+echo '=== STEP 1: same workload, first under stock Linux (EEVDF), then with scx_cohort loaded. Live counters every second ==='
 python3 throughput.py "$D/throughput" &
 TPUTPID=$!; echo "$TPUTPID" > child.pid
 wait "$TPUTPID"
-echo '=== 2. SEPARATE TRACE CAPTURES / IMMEDIATE TERMINAL RECONSTRUCTION ==='
+echo '=== STEP 2: record kernel sched_switch events for 2 s per scheduler and draw who ran on each CPU ==='
 OUT_ROOT="$D/traces" RUN_ID=pair TRACE_ARMS='eevdf ctick' BOOT_CONDITION=aligned TRACE_WARMUP=2 ITERS=10140 COHORT_BINARY=/opt/gangsched/final-controls/corrected TRACE_CHECK="$D/trace_check.py" bash "$D/cohort-trace-demo.sh" > "$D/trace-collector.log" 2>&1 & TRACEPID=$!
 echo "$TRACEPID" > child.pid
 # No extra monitor on1-4; wait for capture completion onCPU0.
 wait "$TRACEPID" || { cat "$D/trace-collector.log";exit 1; }
 python3 view_trace.py --checker "$D/trace_check.py" ${DEMO_COLOR:+--color} "$D/traces/pair/eevdf" "$D/traces/pair/ctick"
-echo '=== 3. CLEAN UNLOAD ==='
+echo '=== STEP 3: unload scx_cohort and confirm the kernel is back to stock ==='
 cat "$D/traces/pair/ctick/loader.err"
 [[ $(cat /sys/kernel/sched_ext/state) == disabled ]]
 grep -q 'EXIT: unregistered from user space' "$D/traces/pair/ctick/loader.err"

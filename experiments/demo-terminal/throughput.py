@@ -31,6 +31,7 @@ def run(out):
  final.verify(types.SimpleNamespace(**vars(a),final_block='aligned-spin'))
  print('Linux',os.uname().release,' | corrected SHA256',final.sha(a.corrected_binary),flush=True)
  print('IDENTICAL arms: four spin-barrier workers + four CPU competitors; affinity1-4;10140 iters/round; 2s warmup+6s untraced. Controller/loader/monitor/main threads CPU0.',flush=True)
+ print('Columns: W CPU / C CPU = share of the 4 CPUs used by workers / competitors.  rounds/s = barrier rounds the workers finish (useful work).',flush=True)
  print('scheduler   time     W CPU  C CPU     rounds/s     W Giter/s C Giter/s W Giter/CPU-s',flush=True)
  # Benchmarks must first give their workers the pool affinity. As soon as
  # readiness is observed, rebind just the main/join TID before warmup begins.
@@ -65,7 +66,10 @@ def run(out):
          mask=sorted(os.sched_getaffinity(int(td.name)));assert mask==[0];loaders.append({'tid':int(td.name),'affinity':mask})
       except (FileNotFoundError,ProcessLookupError,PermissionError):pass
     affinities.append({'controller':os.getpid(),'controller_affinity':sorted(os.sched_getaffinity(0)),'benchmark_mains':{role:{'tid':p.pid,'affinity':sorted(os.sched_getaffinity(p.pid))} for role,p in procs.items()},'workers':{role:[{'tid':t,'affinity':sorted(os.sched_getaffinity(t))} for t in first[role+'_tids']] for role in procs},'loader_threads':loaders})
-    print('ACTIVE',display_arm(arm),lib.sched_ext_state(),'; affinity verification PASS',flush=True)
+    st=lib.sched_ext_state()
+    print(f"\n--- Now running under {display_arm(arm)} ---",flush=True)
+    print(f"LIVE KERNEL CHECK  /sys/kernel/sched_ext/state = {st['state']}   root/ops = {st['ops'] or '(none: stock Linux EEVDF)'}",flush=True)
+    print('ACTIVE',display_arm(arm),st,'; affinity verification PASS',flush=True)
     def live():
      os.sched_setaffinity(0,{0});previous=first
      try:

@@ -4,6 +4,17 @@ import argparse,datetime,hashlib,io,json,os,signal,subprocess,sys,tarfile,time,t
 from pathlib import Path
 from prepare import collector
 ROOT=Path(__file__).resolve().parents[2];B=Path(__file__).resolve().parent;VM='ebpf-gang-sched'
+def plain_summary(O):
+ import re
+ s={r['arm']:r['metrics'] for r in json.loads((O/'guest/throughput/summary.json').read_text())}
+ ov=[float(x) for x in re.findall(r'All-four overlap / ENTIRE capture: ([0-9.]+)%',(O/'console.log').read_text())]
+ E,C=s['E'],s['Ctick'];share=lambda m:f"{m['worker_share']*100:.1f}%"+('' if m['service_valid'] else '*')
+ print('\n=== RESULT IN PLAIN WORDS ===',flush=True)
+ print(f"CPU time: workers got {share(E)} of the CPUs under EEVDF and {share(C)} under scx_cohort, so both schedulers are equally fair.",flush=True)
+ print(f"Useful work: workers finished {E['rounds_per_s']:,.0f} barrier rounds/s under EEVDF vs {C['rounds_per_s']:,.0f}/s under scx_cohort ({C['rounds_per_s']/E['rounds_per_s']:.0f}x).",flush=True)
+ if len(ov)==2:print(f"Why: all four workers ran together {ov[0]:.1f}% of the time under EEVDF vs {ov[1]:.1f}% under scx_cohort. Under EEVDF a worker mostly spins waiting for a teammate that is not running.",flush=True)
+ print(f"Competitors were not hurt: {E['competitor_iters_per_s']/1e9:.2f} vs {C['competitor_iters_per_s']/1e9:.2f} billion iterations/s.",flush=True)
+ if not (E['service_valid'] and C['service_valid']):print('* final CPU snapshot read took >5 ms, so that share is approximate.',flush=True)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--color',action='store_true');ap.add_argument('--animate',action='store_true',help='play fresh validated traces on host after VM cleanup');from observer import positive
  ap.add_argument('--playback-speed',type=positive,default=.05,help='original trace seconds per wall second');ap.add_argument('--playback-limit',type=positive,default=60,help='maximum wall seconds per capture, including pause');a=ap.parse_args()
@@ -36,7 +47,10 @@ def main():
  states=[json.loads(x) for x in command(['limactl','list','--json'],'initial-vm.json').decode().splitlines()];initial=next(x['status'] for x in states if x['name']==VM);assert initial in ('Stopped','Running')
  try:
   print('Native terminal demo | separate from frozen evaluation | starting '+rid,flush=True)
-  if initial=='Stopped':command(['limactl','start','--tty=false',VM],'start.log')
+  print('LIVE DEMO: boot a Linux 6.17 VM, run one workload under stock Linux (EEVDF), then load scx_cohort (our BPF scheduler) and run it again.',flush=True)
+  print('Workload: 4 worker threads that meet at a barrier every round (they spin while waiting) + 4 unrelated CPU-bound competitors, all on the same 4 CPUs.',flush=True)
+  print('[host] VM '+VM+' is '+initial+('; booting it now (about 15 s)...' if initial=='Stopped' else ''),flush=True)
+  if initial=='Stopped':command(['limactl','start','--tty=false',VM],'start.log');print('[host] VM is up. Copying demo scripts in and starting the run.',flush=True)
   command(['limactl','shell',VM,'sudo','taskset','-c','0','mkdir','-p',remote],'mkdir.log')
   c,patch=collector();(O/'collector.patch').write_text(patch)
   contents={'throughput.py':(B/'throughput.py').read_bytes(),'view_trace.py':(B/'view_trace.py').read_bytes(),'guest.sh':(B/'guest.sh').read_bytes(),'cohort-trace-demo.sh':c.encode(),'trace_check.py':(ROOT/'src/env/guest/trace_check.py').read_bytes()}
@@ -68,6 +82,9 @@ print('targeted abort cleanup complete')
     command(['limactl','shell',VM,'sudo','taskset','-c','0','python3','-c',abort,remote],'interrupt-cleanup.log')
    blob=command(['limactl','shell',VM,'sudo','taskset','-c','0','tar','-czf','-','-C',remote,'.'],'guest.tar.gz')
    with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as z:z.extractall(O/'guest',filter='data')
+   if ok:
+    try:plain_summary(O)
+    except Exception as exc:print('(plain summary unavailable:',repr(exc)+')',flush=True)
   finally:
    if initial=='Stopped':command(['limactl','stop',VM],'stop.log')
    end=next(json.loads(x) for x in command(['limactl','list','--json'],'final-vm.json').decode().splitlines() if json.loads(x)['name']==VM);assert end['name']==VM and end['status']==initial

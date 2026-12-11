@@ -1,0 +1,116 @@
+{
+  "schema": "cohort-switch-v2",
+  "arm": "eevdf",
+  "boot_condition": "aligned",
+  "cpus": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "worker_tids": [
+    5166,
+    5167,
+    5168,
+    5169
+  ],
+  "competitor_tids": [
+    5162,
+    5163,
+    5164,
+    5165
+  ],
+  "workers": [
+    {
+      "tid": 5166,
+      "comm": "p05w0",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5167,
+      "comm": "p05w1",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5168,
+      "comm": "p05w2",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5169,
+      "comm": "p05w3",
+      "cpus_allowed_list": "1-4"
+    }
+  ],
+  "competitors": [
+    {
+      "tid": 5162,
+      "comm": "p05c0",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5163,
+      "comm": "p05c1",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5164,
+      "comm": "p05c2",
+      "cpus_allowed_list": "1-4"
+    },
+    {
+      "tid": 5165,
+      "comm": "p05c3",
+      "cpus_allowed_list": "1-4"
+    }
+  ],
+  "worker_tgid": 5160,
+  "competitor_tgid": 5159,
+  "kernel": "6.17.0-41-generic",
+  "cmdline": "BOOT_IMAGE=/vmlinuz-6.17.0-41-generic root=UUID=e715173d-4fc9-4489-9911-cd8c80261174 ro console=tty1 console=ttyAMA0",
+  "binary_path": "/opt/gangsched/final-controls/corrected",
+  "binary_sha256": "2845c8acbb03844c51d152d64fbb87d0d559b8073e1bc52f294c440f164d395d",
+  "scheduler_flags": [],
+  "scheduler_state_at_capture": "disabled",
+  "scheduler_ops": "",
+  "workload": {
+    "mode": "spin",
+    "threads": 4,
+    "competitor_threads": 4,
+    "iters": 10140,
+    "warmup_s": 3.0,
+    "requested_analysis_s": 2
+  },
+  "clock": {
+    "selected": "mono",
+    "available": "local global counter uptime perf [mono] mono_raw boot tai",
+    "clocksource": "arch_sys_counter",
+    "timestamp_export_quantum_ns": 1,
+    "export": "trace-cmd report -t -r sched_switch"
+  },
+  "phase": {
+    "verified": false,
+    "reason": "No independent mapping from scx_bpf_now scheduler clock/window origin to trace_clock=mono was established. Switch fitting is prohibited."
+  },
+  "capture_bounds": {
+    "source": "T2_RECORD_BEGIN, T2_ANALYSIS_BEGIN, T2_ANALYSIS_END, T2_RECORD_END trace markers; exact ns saved in bounds.json"
+  },
+  "frequency": {
+    "1": {
+      "scaling_governor": "unavailable",
+      "scaling_cur_freq": "unavailable"
+    },
+    "2": {
+      "scaling_governor": "unavailable",
+      "scaling_cur_freq": "unavailable"
+    },
+    "3": {
+      "scaling_governor": "unavailable",
+      "scaling_cur_freq": "unavailable"
+    },
+    "4": {
+      "scaling_governor": "unavailable",
+      "scaling_cur_freq": "unavailable"
+    }
+  }
+}

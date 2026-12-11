@@ -25,6 +25,8 @@ def render(path,checker,color=False):
  print(f"\nACTUAL TRACE: {display_arm(meta['arm'])}  capture group={p.parent.name}")
  print('Clock PASS | zero required loss | known CPU states | occupancy invariants PASS')
  print('First80ms from marked analysis boundary; 1ms cells: W worker, C competitor, : mixed, . other/idle')
+ print('How to read: each row is one CPU; each character is 1 ms. W (orange) = gang worker, C (cyan) = competitor.')
+ print('A column of W on all four rows means all four workers ran at the same moment, which is what the barrier needs.')
  print('      0         10        20        30        40        50        60        70     80ms')
  start=result['bounds']['analysis_begin_ns'];w=set(meta['worker_tids']);c=set(meta['competitor_tids'])
  colors={'W':'\033[38;5;208m','C':'\033[36m',':':'\033[37m','.':'\033[90m'}
@@ -35,6 +37,7 @@ def render(path,checker,color=False):
  print('Occupancy ms [0,1,2,3,4 workers]:',', '.join(f"{result['occupancy_ns'][str(i)]/1e6:.3f}" for i in range(5)))
  print(f"Trace-scheduled gang CPU: {result['gang_scheduled_cpu_time_ns']/1e9:.6f}CPU-s (includes IRQ/host pauses; NOT kernel task runtime)")
  print('Window phase/edge timing unavailable. Timeline cells are display compression; exact overlap uses all switch timestamps.')
+ print(f">>> {display_arm(meta['arm'])}: all four workers were on CPUs at the same time {result['all_four_overlap_fraction']*100:.1f}% of the 2 s trace.")
  return result
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('capture',nargs='+',type=Path);a.add_argument('--checker',type=Path,required=True);a.add_argument('--color',action='store_true');a.add_argument('--animate',action='store_true');a.add_argument('--speed',type=float,default=.05,help='original trace seconds per wall second (default .05 =20x slow)');a.add_argument('--wall-limit',type=float,default=60,help='wall seconds per capture, including pauses');a.add_argument('--paused',action='store_true');v=a.parse_args()

@@ -1,0 +1,2864 @@
+[
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "A0",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.004124933,
+      "min": 30.002291688,
+      "max": 30.005434887
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 120.017387794,
+      "min": 120.010419543,
+      "max": 120.026305247
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 3719603090.8821173,
+      "min": 3605678915.6299067,
+      "max": 3767657808.1852617
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 274.6914430099332,
+      "min": 11.911347097116192,
+      "max": 276.6001229472808
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 929893891.9713712,
+      "min": 901410318.9701737,
+      "max": 941878622.4182773
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 1.000007537442262,
+      "min": 1.0000023264353697,
+      "max": 1.0000380406001212
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "C0",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 4,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.002136265,
+      "min": 30.000705727,
+      "max": 30.0053773
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 4,
+      "median": 120.0130218945,
+      "min": 120.004937588,
+      "max": 120.022883956
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 3955270476.6979136,
+      "min": 3922328550.4933023,
+      "max": 3976503686.7327557
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 4,
+      "median": 1.0000164350337224,
+      "min": 1.0000114542469025,
+      "max": 1.000063805964785
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Coff",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.003266382,
+      "min": 30.001300161,
+      "max": 30.005606054
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.006929344,
+      "min": 60.001319067,
+      "max": 60.018432884
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.005896068,
+      "min": 59.948251694,
+      "max": 60.026402093
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2006273045.4222465,
+      "min": 1929163513.3008366,
+      "max": 2029618262.214088
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 43736656.51016451,
+      "min": 18408230.843877304,
+      "max": 153394738.47291192
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.011782321922334735,
+      "min": 0.004948977187647117,
+      "max": 0.042542539716438975
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.3639513981316749,
+      "min": 0.1481712230290626,
+      "max": 3.2365030108536987
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 21868561.892316736,
+      "min": 9204372.360808332,
+      "max": 76696862.35095082
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.49999465814817556,
+      "min": 0.4999175733946,
+      "max": 0.5001081993092183
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.4999946947776294,
+      "min": 0.499523409156098,
+      "max": 0.5001265595583427
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.011782321922334735,
+      0.011782321922334735
+    ]
+  },
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Cpre",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.002440884,
+      "min": 30.001513651,
+      "max": 30.005342361
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 59.983833265,
+      "min": 59.962337944,
+      "max": 60.045917946
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.032948778,
+      "min": 59.963302851,
+      "max": 60.04748188
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 1986956592.8388765,
+      "min": 1963064498.7925491,
+      "max": 1994011748.4467185
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1856653537.5516825,
+      "min": 1810534119.3568943,
+      "max": 1866766778.627944
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.4991536710201438,
+      "min": 0.48464567043118134,
+      "max": 0.5155866879920267
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 134.05305202713208,
+      "min": 5.793676840523054,
+      "max": 138.14033311364054
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 928562211.9277396,
+      "min": 905839127.7737231,
+      "max": 934045633.3158083
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.4998072010943275,
+      "min": 0.4996454969766919,
+      "max": 0.5003574040005025
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5002164494825456,
+      "min": 0.49966897960997814,
+      "max": 0.5003562469225176
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.4991536710201438,
+      0.4991536710201438
+    ]
+  },
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.005368956,
+      "min": 30.000794788,
+      "max": 30.005734366
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.034501201,
+      "min": 59.967960266,
+      "max": 60.120986958
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 59.986264629,
+      "min": 59.911695798,
+      "max": 60.029405732
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 1973486211.58268,
+      "min": 1918267771.4598153,
+      "max": 2012961102.5470238
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1828044746.0575116,
+      "min": 1726880073.8813279,
+      "max": 1872937873.2989173
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.5013499726828268,
+      "min": 0.4583431303473658,
+      "max": 0.5069904416983161
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 134.43831703487234,
+      "min": 5.459484115146243,
+      "max": 138.67346408368576
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 913473015.1965262,
+      "min": 863924243.7160803,
+      "max": 936098256.7647935
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.50019799197466,
+      "min": 0.49971976317429556,
+      "max": 0.5009124774673411
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.49979609246735235,
+      "min": 0.4991687177792168,
+      "max": 0.5002317951590664
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.5013499726828268,
+      0.5013499726828268
+    ]
+  },
+  {
+    "block": 1,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "E",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.002305518,
+      "min": 30.000783442,
+      "max": 30.005406876
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.007469922,
+      "min": 60.002852667,
+      "max": 60.013524941
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.005836871,
+      "min": 60.000537502,
+      "max": 60.009810664
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 1996253754.2322092,
+      "min": 1958207500.4954185,
+      "max": 2006137853.3660398
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 13513553.475307291,
+      "min": 13496251.31004865,
+      "max": 316308288.01029855
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.003640448311904054,
+      "min": 0.0036153273879440655,
+      "max": 0.08395356057100427
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 6756454.830157037,
+      "min": 6748187.161152926,
+      "max": 158146999.18611136
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.5000225891704385,
+      "min": 0.4999954427665436,
+      "max": 0.50002613161005
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5000102145066757,
+      "min": 0.49997615081794783,
+      "max": 0.5000284761230203
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.003640448311904054,
+      0.003640448311904054
+    ]
+  },
+  {
+    "block": 2,
+    "kind": "trace",
+    "policy": "",
+    "arm": "ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 2.020011324,
+      "min": 2.019936283,
+      "max": 2.020146533
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 5,
+      "median": 0.49958294550770227,
+      "min": 0.4943214151485515,
+      "max": 0.49969719476681507
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 5,
+      "median": 4.040455635,
+      "min": 4.037264652,
+      "max": 4.054826604
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 2,
+    "kind": "trace",
+    "policy": "",
+    "arm": "eevdf",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 2.000115681,
+      "min": 2.00010389,
+      "max": 2.000188473
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.06433066302250624
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 5,
+      "median": 3.999667659,
+      "min": 3.997838357,
+      "max": 4.000526068
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "active",
+    "arm": "alone",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 7.655118954,
+      "min": 7.395245071,
+      "max": 7.91961774
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 30.615895,
+      "min": 29.575008,
+      "max": 31.665634
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.13063154289424514,
+      "min": 0.12626872064155967,
+      "max": 0.13522202312421513
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 4.016677046037029,
+      "min": 3.620599909030917,
+      "max": 5.0228579576981
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.032662772066601356,
+      "min": 0.031579977208098846,
+      "max": 0.03381233235845617
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.9997981039187119,
+      "min": 0.9995947733709684,
+      "max": 0.9998504002345513
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 7.655118954,
+      "min": 7.395245071,
+      "max": 7.91961774
+    },
+    "mops": {
+      "n": 5,
+      "median": 7888.04,
+      "min": 7633.64,
+      "max": 8182.34
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "active",
+    "arm": "comp_alone",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 5.005083282,
+      "min": 5.000113646,
+      "max": 5.005208957
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 20.019625467,
+      "min": 20.002278377,
+      "max": 20.023458676
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 4025282089.9765983,
+      "min": 3945475850.7941675,
+      "max": 4072374071.796238
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 1.0000911875773792,
+      "min": 0.9999609801247702,
+      "max": 1.0001315555526493
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "active",
+    "arm": "ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 5,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 15.517044628,
+      "min": 15.072402941,
+      "max": 15.75396061
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 31.044078,
+      "min": 30.135577,
+      "max": 31.55086
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 31.021556327,
+      "min": 30.151544866,
+      "max": 31.461621384
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2015642174.366369,
+      "min": 1978989876.4299583,
+      "max": 2033651264.213429
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.0644452615800004,
+      "min": 0.06347610132814722,
+      "max": 0.06634642159677119
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.4962085459283636,
+      "min": 0.4694213254732773,
+      "max": 0.5201011631547423
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.9931094764778687,
+      "min": 1.8830782240049342,
+      "max": 2.357836640166641
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.03221226283479896,
+      "min": 0.03169485712909252,
+      "max": 0.03318336994178011
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.49989419300016563,
+      "min": 0.4998469241759903,
+      "max": 0.5006813965875467
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.500082423227431,
+      "min": 0.49926526672964683,
+      "max": 0.5001117768683995
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 0.5027110229128622,
+      "min": 0.491640047130576,
+      "max": 0.5108742900962502
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 15.517044628,
+      "min": 15.072402941,
+      "max": 15.75396061
+    },
+    "mops": {
+      "n": 5,
+      "median": 3887.29,
+      "min": 3831.24,
+      "max": 4010.11
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.4962085459283636,
+      0.4962085459283636
+    ]
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "active",
+    "arm": "eevdf",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 5,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 30.4111146,
+      "min": 28.568847233,
+      "max": 37.145265554
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.80158,
+      "min": 57.127511,
+      "max": 74.604085
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.841799169,
+      "min": 57.144475401,
+      "max": 73.973397257
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 1977299619.6960485,
+      "min": 1963799022.446531,
+      "max": 2025650688.54001
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.0328827145322717,
+      "min": 0.026921331294461958,
+      "max": 0.03500316242529015
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.24896201226499634,
+      "min": 0.19908984256012785,
+      "max": 0.27619732230166744
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.01644694101699331,
+      "min": 0.013404091746450613,
+      "max": 0.01750470101874384
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.4999111856456995,
+      "min": 0.49983024956277006,
+      "max": 0.5021103220513
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5000593385423001,
+      "min": 0.4978655836331351,
+      "max": 0.5001608784260081
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 0.4972006081111426,
+      "min": 0.491214291135774,
+      "max": 0.5010114060381649
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 30.4111146,
+      "min": 28.568847233,
+      "max": 37.145265554
+    },
+    "mops": {
+      "n": 5,
+      "median": 1916.45,
+      "min": 1549.38,
+      "max": 2019.8
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.24896201226499634,
+      0.24896201226499634
+    ]
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "passive",
+    "arm": "alone",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 8.311817644,
+      "min": 8.24041149,
+      "max": 8.624196723
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 32.020027,
+      "min": 31.272244,
+      "max": 32.068827
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.12031062793128815,
+      "min": 0.1159528280857839,
+      "max": 0.12135316315374926
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 2.218392774450527,
+      "min": 2.121887582665709,
+      "max": 2.238513658860985
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.031230454615169437,
+      "min": 0.031182930389065992,
+      "max": 0.03197723834592746
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.9495354703457898,
+      "min": 0.9296177960109363,
+      "max": 0.9630873886867002
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 8.311817644,
+      "min": 8.24041149,
+      "max": 8.624196723
+    },
+    "mops": {
+      "n": 5,
+      "median": 7202.97,
+      "min": 7008.44,
+      "max": 7292.11
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "passive",
+    "arm": "comp_alone",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 5.001973319,
+      "min": 5.000221115,
+      "max": 5.005091996
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 20.010519921,
+      "min": 19.999594926,
+      "max": 20.019563008
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 4052950632.4487457,
+      "min": 3952204126.4778414,
+      "max": 4059251081.102389
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.9999597921476446,
+      "min": 0.999935526151227,
+      "max": 1.0001312804383633
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "passive",
+    "arm": "ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 5,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 17.777811621,
+      "min": 17.709827011,
+      "max": 17.878719914
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 31.029995,
+      "min": 29.902738,
+      "max": 31.093814
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 40.477516934,
+      "min": 39.743644363,
+      "max": 41.122912743
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2279918823.1233816,
+      "min": 2262930955.799727,
+      "max": 2302164596.010856
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.05624989291813353,
+      "min": 0.05593241601245434,
+      "max": 0.05646582540749132
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.4666701239791225,
+      "min": 0.4609061235724887,
+      "max": 0.48511014217366816
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.031744653069685,
+      "min": 1.0293491869035032,
+      "max": 1.0466720869428372
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.03222688240845672,
+      "min": 0.03216073782392858,
+      "max": 0.03344175372837096
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.433974036582136,
+      "min": 0.42100590283622646,
+      "max": 0.4389344681442523
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5660013290759134,
+      "min": 0.5610394209146462,
+      "max": 0.5789767146614493
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 0.5625330851231911,
+      "min": 0.5579699786434915,
+      "max": 0.5783160530210153
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 17.777811621,
+      "min": 17.709827011,
+      "max": 17.878719914
+    },
+    "mops": {
+      "n": 5,
+      "median": 3365.01,
+      "min": 3336.39,
+      "max": 3368.57
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.4666701239791225,
+      0.4666701239791225
+    ]
+  },
+  {
+    "block": 3,
+    "kind": "cg",
+    "policy": "passive",
+    "arm": "eevdf",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 5,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 5,
+    "duration_s": {
+      "n": 5,
+      "median": 18.438876204,
+      "min": 18.299575937,
+      "max": 18.536381597
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 30.749813,
+      "min": 30.504612,
+      "max": 31.036997
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 42.717191402,
+      "min": 42.677306013,
+      "max": 43.394640852
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2338911743.901337,
+      "min": 2321945479.2897973,
+      "max": 2359964852.150602
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 0.054233240081251105,
+      "min": 0.053947961459848454,
+      "max": 0.054646075048006726
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.4507768017986309,
+      "min": 0.44672499363208107,
+      "max": 0.4712785013538317
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 0.03252052297033481,
+      "min": 0.0322196119682584,
+      "max": 0.03278192818843262
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.41704474953461507,
+      "min": 0.4147224316553867,
+      "max": 0.4208092274255176
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.582931070152044,
+      "min": 0.5791729242253554,
+      "max": 0.5852631030619152
+    },
+    "competitor_relative_progress": {
+      "n": 5,
+      "median": 0.5818955875693098,
+      "min": 0.5754437332308822,
+      "max": 0.5875064660081433
+    },
+    "completion_s": {
+      "n": 5,
+      "median": 18.438876204,
+      "min": 18.299575937,
+      "max": 18.536381597
+    },
+    "mops": {
+      "n": 5,
+      "median": 3233.58,
+      "min": 3210.24,
+      "max": 3256.67
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.4507768017986309,
+      0.4507768017986309
+    ]
+  },
+  {
+    "block": 4,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "A0",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.000408643,
+      "min": 30.00020869,
+      "max": 30.000606224
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 61.01433498,
+      "min": 56.856642077,
+      "max": 61.1550106
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1182875356.145865,
+      "min": 1062017803.3106402,
+      "max": 1188584412.5194824
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 2.5769354651059753,
+      "min": 2.4912057327586914,
+      "max": 2.681774573236397
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 581612741.5243033,
+      "min": 560377411.610959,
+      "max": 583078998.2726289
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.5084462872347669,
+      "min": 0.47379577642930765,
+      "max": 0.5096155135241806
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "block": 4,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 4,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 2,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.009498832,
+      "min": 30.005021989,
+      "max": 30.01058971
+    },
+    "worker_cpu_s": {
+      "n": 4,
+      "median": 14.606734052499998,
+      "min": 13.945705278,
+      "max": 15.287264113
+    },
+    "competitor_cpu_s": {
+      "n": 4,
+      "median": 105.41000391,
+      "min": 104.7252038,
+      "max": 106.092751897
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 3552379256.1955624,
+      "min": 3523598720.4661803,
+      "max": 3571438612.820617
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 457843257.75583035,
+      "min": 433602221.5750724,
+      "max": 478590823.8284577
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.38605878659166354,
+      "min": 0.36656628217183285,
+      "max": 0.4363139281267454
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 0.9948485787838369,
+      "min": 0.9830481349342196,
+      "max": 1.0869477590318117
+    },
+    "worker_efficiency": {
+      "n": 4,
+      "median": 935354173.6709254,
+      "min": 930363590.3037624,
+      "max": 939358889.4554608
+    },
+    "worker_share": {
+      "n": 4,
+      "median": 0.12169354271388722,
+      "min": 0.11617353232501346,
+      "max": 0.1273716651858943
+    },
+    "competitor_share": {
+      "n": 4,
+      "median": 0.8782039487744833,
+      "min": 0.872557934260774,
+      "max": 0.8837968031204052
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.38605878659166354,
+      0.38605878659166354
+    ]
+  },
+  {
+    "block": 4,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "E",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.005552657,
+      "min": 30.000449238,
+      "max": 30.010600792
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 22.945254308,
+      "min": 16.977201278,
+      "max": 22.962460389
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 97.097685062,
+      "min": 97.054780785,
+      "max": 103.011487513
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 3298718675.0255213,
+      "min": 3283432953.1405935,
+      "max": 3467503164.593778
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 449629886.9030652,
+      "min": 426306743.495886,
+      "max": 460214013.99148166
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.388057835960931,
+      "min": 0.3728874193900602,
+      "max": 0.40141204993640894
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 601914688.5281931,
+      "min": 587960764.8601054,
+      "max": 779432257.609357
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.1911458645064805,
+      "min": 0.1414745587917386,
+      "max": 0.19132078227476718
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.808861556412789,
+      "min": 0.8086501302006553,
+      "max": 0.8584162081689825
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.388057835960931,
+      0.388057835960931
+    ]
+  },
+  {
+    "block": 5,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Cboundary",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 5,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 30.005106198,
+      "min": 30.003064524,
+      "max": 30.005343198
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 59.99977017,
+      "min": 59.938468597,
+      "max": 60.024429054
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.017274608,
+      "min": 59.991827615,
+      "max": 60.086141245
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2031350049.5492651,
+      "min": 2020051797.4871671,
+      "max": 2031637092.8484123
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1751991400.676828,
+      "min": 1739132452.7134435,
+      "max": 1755189431.174564
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.46906653624664785,
+      "min": 0.4653936355975552,
+      "max": 0.48589778559657404
+    },
+    "within_rep_worker_ratio": {
+      "n": 5,
+      "median": 128.76642901845975,
+      "min": 5.543465130391289,
+      "max": 129.88363381857647
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 875926694.1451344,
+      "min": 869329515.705284,
+      "max": 877747450.211608
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.499912996258611,
+      "min": 0.499398292176468,
+      "max": 0.5001361455277666
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5000588417514122,
+      "min": 0.4998645034930636,
+      "max": 0.5006286784365545
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.46906653624664785,
+      0.46906653624664785
+    ]
+  },
+  {
+    "block": 5,
+    "kind": "trace",
+    "policy": "",
+    "arm": "boundary",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 2.021012273,
+      "min": 2.010037987,
+      "max": 2.040028671
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 5,
+      "median": 0.4557142342205894,
+      "min": 0.4534012267320727,
+      "max": 0.45713967982461107
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 5,
+      "median": 4.038974993,
+      "min": 4.031944909,
+      "max": 4.089387992
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 6,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "A0",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 1,
+    "duration_s": {
+      "n": 5,
+      "median": 30.002226822,
+      "min": 30.000762835,
+      "max": 30.003682897
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 120.007408622,
+      "min": 120.002371052,
+      "max": 120.013948624
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 3856696900.5539956,
+      "min": 3849695135.139326,
+      "max": 3864998178.534725
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 964179690.9984608,
+      "min": 962435802.641158,
+      "max": 966260865.3487449
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.9999882839971383,
+      "min": 0.9999809834747864,
+      "max": 0.9999943310774817
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "block": 6,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "C0",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 1,
+    "duration_s": {
+      "n": 5,
+      "median": 30.002421797,
+      "min": 30.000281296,
+      "max": 30.005254683
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 120.006943171,
+      "min": 119.996296708,
+      "max": 120.021932754
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 4075783784.771009,
+      "min": 4066915765.0954313,
+      "max": 4080014107.3076854
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.9999849239353434,
+      "min": 0.9999597630772828,
+      "max": 1.000007615516096
+    },
+    "competitor_relative_progress": {
+      "n": 1,
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 6,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Cboundary",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 1,
+    "duration_s": {
+      "n": 5,
+      "median": 30.005206565,
+      "min": 30.005122475,
+      "max": 30.010148566
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.001717677,
+      "min": 59.998504831,
+      "max": 60.034945388
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.017101466,
+      "min": 59.996925824,
+      "max": 60.022251871
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2035410931.5274756,
+      "min": 2032234730.4042156,
+      "max": 2035874902.033023
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1911665375.2589755,
+      "min": 1903960973.926006,
+      "max": 1918503855.4991198
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.49567425819342303,
+      "min": 0.49309721162002645,
+      "max": 0.4966643777696427
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 955599468.7631913,
+      "min": 951720470.2224219,
+      "max": 959442316.806823
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.49992647451044564,
+      "min": 0.4999007813946039,
+      "max": 0.5001366035242052
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.5000571278787956,
+      "min": 0.49987088044594385,
+      "max": 0.5000975627327628
+    },
+    "competitor_relative_progress": {
+      "n": 1,
+      "median": 0.4982597737018309,
+      "min": 0.4982597737018309,
+      "max": 0.4982597737018309
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.49567425819342303,
+      0.49567425819342303
+    ]
+  },
+  {
+    "block": 6,
+    "kind": "synthetic",
+    "policy": "",
+    "arm": "Ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 1,
+    "duration_s": {
+      "n": 5,
+      "median": 30.00552399,
+      "min": 30.005149476,
+      "max": 30.010120167
+    },
+    "worker_cpu_s": {
+      "n": 5,
+      "median": 60.014378137,
+      "min": 60.001347481,
+      "max": 60.036964319
+    },
+    "competitor_cpu_s": {
+      "n": 5,
+      "median": 60.004971309,
+      "min": 59.990624277,
+      "max": 60.03048141
+    },
+    "competitor_rate": {
+      "n": 5,
+      "median": 2035387560.433508,
+      "min": 2031835382.4555223,
+      "max": 2038014168.9420648
+    },
+    "worker_rate": {
+      "n": 5,
+      "median": 1775456660.2846274,
+      "min": 1726257794.973438,
+      "max": 1865779132.0340047
+    },
+    "normalized_worker_rate": {
+      "n": 5,
+      "median": 0.46042178728722577,
+      "min": 0.44663870854083726,
+      "max": 0.4837764491593816
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 5,
+      "median": 887430866.6018459,
+      "min": 863268440.7029709,
+      "max": 932609645.3261281
+    },
+    "worker_share": {
+      "n": 5,
+      "median": 0.5000332056566885,
+      "min": 0.49988274346352435,
+      "max": 0.5001675981485786
+    },
+    "competitor_share": {
+      "n": 5,
+      "median": 0.4999123384174415,
+      "min": 0.499836072513022,
+      "max": 0.50010089605504
+    },
+    "competitor_relative_progress": {
+      "n": 1,
+      "median": 0.4991714779908473,
+      "min": 0.4991714779908473,
+      "max": 0.4991714779908473
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_median_interval": [
+      0.46042178728722577,
+      0.46042178728722577
+    ]
+  },
+  {
+    "block": 6,
+    "kind": "trace",
+    "policy": "",
+    "arm": "boundary",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 2.020017728,
+      "min": 2.019996936,
+      "max": 2.020038061
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 5,
+      "median": 0.4997399705989115,
+      "min": 0.49966105811904304,
+      "max": 0.49974932041184045
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 5,
+      "median": 4.040056086,
+      "min": 4.039875503,
+      "max": 4.040201478
+    },
+    "normalized_median_interval": null
+  },
+  {
+    "block": 6,
+    "kind": "trace",
+    "policy": "",
+    "arm": "ctick",
+    "planned": 5,
+    "attempted": 5,
+    "valid": 5,
+    "censored": 0,
+    "service_comparable_reps": 0,
+    "allocation_tolerance_reps": 0,
+    "speed_healthy_reps": 0,
+    "duration_s": {
+      "n": 5,
+      "median": 2.020017269,
+      "min": 2.020010228,
+      "max": 2.02007106
+    },
+    "worker_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_cpu_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "normalized_worker_rate": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "within_rep_worker_ratio": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_efficiency": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "worker_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_share": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "competitor_relative_progress": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "completion_s": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "mops": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "all_four_overlap_fraction": {
+      "n": 5,
+      "median": 0.48752596010162136,
+      "min": 0.45421276631965163,
+      "max": 0.4875530477457517
+    },
+    "gang_scheduled_cpu_s": {
+      "n": 5,
+      "median": 4.040067879,
+      "min": 4.039967346,
+      "max": 4.040077746
+    },
+    "normalized_median_interval": null
+  }
+]

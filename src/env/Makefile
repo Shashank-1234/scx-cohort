@@ -5,7 +5,7 @@
 SHELL := /bin/bash
 .NOTPARALLEL:
 .DEFAULT_GOAL := vm
-.PHONY: help exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity cohort-trace p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run
+.PHONY: help exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity cohort-trace p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run workloads
 
 ##@ Experiments (shared runner, src/harness/RUNNER.md)
 exp:             ## run experiments/<dir>/spec.json: make exp E=experiments/<dir> [SMOKE=1]; results in <dir>/results/<UTC>/
@@ -13,6 +13,9 @@ exp:             ## run experiments/<dir>/spec.json: make exp E=experiments/<dir
 	SMOKE=$(SMOKE) bash exp.sh $(E)
 sweep:           ## kill leftover benchmark/scheduler/workload processes of ours in the VM after an interrupted run (not during an experiment)
 	bash run.sh sweep
+
+workloads:       ## build NAS NPB 3.4.3 CG (OpenMP, classes A+B) into /opt/gangsched/workloads/npb for make exp (after sync)
+	bash sync.sh && bash run.sh setup-npb
 
 ##@ VM, builds and checks
 vm:              ## start (or create if absent) the VM

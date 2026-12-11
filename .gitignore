@@ -9,11 +9,6 @@
 !/.gitignore
 !/README.md
 !/src/
-!/gang-scheduling-figs/
-/gang-scheduling-figs/*
-!/gang-scheduling-figs/bench/
-!/gang-scheduling-figs/scripts/
-!/gang-scheduling-figs/tests/
 
 # 3. never track docs (other than the root README), figures, or build/cache files
 *.md
@@ -34,3 +29,39 @@ __pycache__/
 !/experiments/demo-terminal/*.py
 !/experiments/demo-terminal/*.sh
 !/experiments/demo-terminal/README.md
+
+# Fig. 2 sweep scripts: local only (redundant with src/; removed from upstream 2026-12-11).
+/gang-scheduling-figs/
+
+# NAS CG experiment spec (runner + adapter live in src/); results stay local.
+!/experiments/final/
+/experiments/final/*
+!/experiments/final/cg/
+/experiments/final/cg/*
+!/experiments/final/cg/spec.json
+
+# Report figures 1-5: generator, its exact inputs and the five PDFs. Not the report itself.
+!/final_report/
+/final_report/*
+!/final_report/make_figures.py
+!/final_report/requirements.txt
+!/final_report/data/
+/final_report/data/*
+!/final_report/data/records.json
+!/final_report/data/cells.json
+!/final_report/data/exploratory/
+/final_report/data/exploratory/*
+!/final_report/data/exploratory/assembly-summary.json
+!/final_report/data/traces/
+!/final_report/audit-supplement/
+/final_report/audit-supplement/*
+!/final_report/audit-supplement/results/
+/final_report/audit-supplement/results/*
+!/final_report/audit-supplement/results/assembly_per_capture.csv
+!/final_report/figures/
+/final_report/figures/*
+!/final_report/figures/motivation-design.pdf
+!/final_report/figures/overlap.pdf
+!/final_report/figures/efficiency.pdf
+!/final_report/figures/synchronization.pdf
+!/final_report/figures/tick-interaction.pdf
