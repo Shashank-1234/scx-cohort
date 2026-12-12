@@ -28,7 +28,7 @@ python3 throughput.py "$D/throughput" &
 TPUTPID=$!; echo "$TPUTPID" > child.pid
 wait "$TPUTPID"
 echo '=== STEP 2: record kernel sched_switch events for 2 s per scheduler and draw who ran on each CPU ==='
-OUT_ROOT="$D/traces" RUN_ID=pair TRACE_ARMS='eevdf ctick' BOOT_CONDITION=aligned TRACE_WARMUP=2 ITERS=10140 COHORT_BINARY=/opt/gangsched/final-controls/corrected TRACE_CHECK="$D/trace_check.py" bash "$D/cohort-trace-demo.sh" > "$D/trace-collector.log" 2>&1 & TRACEPID=$!
+OUT_ROOT="$D/traces" RUN_ID=pair TRACE_ARMS='eevdf ctick' BOOT_CONDITION=aligned TRACE_WARMUP=2 ITERS=10140 COHORT_BINARY=/opt/gangsched/bin/scx_cohort TRACE_CHECK="$D/trace_check.py" bash "$D/cohort-trace-demo.sh" > "$D/trace-collector.log" 2>&1 & TRACEPID=$!
 echo "$TRACEPID" > child.pid
 # No extra monitor on1-4; wait for capture completion onCPU0.
 wait "$TRACEPID" || { cat "$D/trace-collector.log";exit 1; }
@@ -43,7 +43,7 @@ left=[]
 for p in pathlib.Path('/proc').iterdir():
  if p.name.isdigit():
   try:
-   if os.readlink(p/'exe').startswith(('/opt/gangsched/bin/p05/','/opt/gangsched/final-controls/')):left.append(p.name)
+   if os.readlink(p/'exe').startswith(('/opt/gangsched/bin/p05/','/opt/gangsched/bin/scx_cohort')):left.append(p.name)
   except OSError:pass
 print('Owned workload/control executable leftovers:',left);assert not left
 pathlib.Path('process-check.json').write_text(json.dumps({'remaining':left})+'\n')

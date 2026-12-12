@@ -5,7 +5,16 @@
 SHELL := /bin/bash
 .NOTPARALLEL:
 .DEFAULT_GOAL := vm
-.PHONY: help exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity cohort-trace p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run workloads
+.PHONY: help setup kernel exp sweep vm stop-vm kernel-check sync deps simple-build simple-sanity scheduler-state scheduler-stop p05-smoke p05-run cohort-build cohort-sanity cohort-trace p10-smoke p10-run skewtick-on skewtick-off skewtick-status p10-skew-run workloads
+
+##@ Fresh checkout
+setup:           ## create the VM, install kernel 6.17.0-41, build and check scx_cohort, build NAS CG
+setup: vm kernel kernel-check sync deps simple-build cohort-build cohort-sanity workloads
+kernel:          ## install Linux 6.17.0-41-generic in the VM and restart into it (no change if already running)
+	@if [[ $$(bash guest.sh uname -r) != 6.17.0-41-generic ]]; then \
+	  bash guest.sh sudo bash -c 'apt-get update && apt-get -o DPkg::Lock::Timeout=600 install -y linux-image-6.17.0-41-generic' && \
+	  limactl stop ebpf-gang-sched && limactl start --tty=false ebpf-gang-sched; fi
+	@[[ $$(bash guest.sh uname -r) == 6.17.0-41-generic ]] || { echo 'STOP: VM kernel is not 6.17.0-41-generic' >&2; exit 23; }
 
 ##@ Experiments (shared runner, src/harness/RUNNER.md)
 exp:             ## run experiments/<dir>/spec.json: make exp E=experiments/<dir> [SMOKE=1]; results in <dir>/results/<UTC>/

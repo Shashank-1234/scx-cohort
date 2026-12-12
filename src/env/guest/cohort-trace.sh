@@ -6,7 +6,7 @@ set -euo pipefail
 G=/opt/gangsched; B=$G/bin/p05; T=/sys/kernel/tracing
 S=${COHORT_BINARY:-$G/bin/scx_cohort}
 CHECK=${TRACE_CHECK:-$G/src/env/guest/trace_check.py}
-expected=2845c8acbb03844c51d152d64fbb87d0d559b8073e1bc52f294c440f164d395d
+reported=2845c8acbb03844c51d152d64fbb87d0d559b8073e1bc52f294c440f164d395d # binary of the reported results
 boot=${BOOT_CONDITION:-aligned}
 trace_arms=${TRACE_ARMS:-"eevdf ctick"}
 trace_warmup=${TRACE_WARMUP:-3}
@@ -62,7 +62,9 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 [[ $(state) == disabled ]] || { echo 'STOP: scheduler already active'; exit 21; }
-[[ $(sha256sum "$S" | cut -d' ' -f1) == "$expected" ]] || { echo 'STOP: unexpected scheduler hash'; exit 22; }
+[[ -x $S ]] || { echo "STOP: no scheduler binary $S"; exit 22; }
+actual=$(sha256sum "$S" | cut -d' ' -f1)
+echo "scheduler $S sha256 $actual ($([[ $actual == "$reported" ]] && echo 'binary of the reported results' || echo 'new build, not the binary of the reported results'))"
 [[ $(uname -r) == 6.17.0-41-generic ]] || { echo 'STOP: unexpected kernel'; exit 23; }
 if [[ $boot == skewed ]]; then
   grep -qw skew_tick=1 /proc/cmdline || { echo 'STOP: expected skewed boot'; exit 24; }

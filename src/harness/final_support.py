@@ -53,7 +53,7 @@ def machine(a):
     return {'kernel':os.uname().release,'cmdline':Path('/proc/cmdline').read_text().strip(),
             'cpus':'1-4','threads':4,'source_id':Path('/opt/gangsched/src/SRC_ID').read_text().strip(),
             'corrected_binary':a.corrected_binary,'corrected_sha256':sha(a.corrected_binary),
-            'pre_fix_binary':a.pre_fix_binary,'pre_fix_sha256':sha(a.pre_fix_binary),
+            'pre_fix_binary':a.pre_fix_binary,'pre_fix_sha256':sha(a.pre_fix_binary) if Path(a.pre_fix_binary).exists() else None,
             'frequency':frequency()}
 
 def verify(a):

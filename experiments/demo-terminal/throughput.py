@@ -27,9 +27,10 @@ def show(arm,t,m):
 def run(out):
  os.sched_setaffinity(0,{0});out=Path(out);out.mkdir()
  assert os.uname().release=='6.17.0-41-generic'
- a=types.SimpleNamespace(set='final',corrected_binary='/opt/gangsched/final-controls/corrected',pre_fix_binary='/opt/gangsched/final-controls/pre-fix',bin='/opt/gangsched/bin/p05',sched_bin='/opt/gangsched/bin',cpus='1-4',threads=4,spin_us=50,warmup=2.,measure=6.)
- final.verify(types.SimpleNamespace(**vars(a),final_block='aligned-spin'))
- print('Linux',os.uname().release,' | corrected SHA256',final.sha(a.corrected_binary),flush=True)
+ a=types.SimpleNamespace(set='final',corrected_binary='/opt/gangsched/bin/scx_cohort',pre_fix_binary='/opt/gangsched/final-controls/pre-fix',bin='/opt/gangsched/bin/p05',sched_bin='/opt/gangsched/bin',cpus='1-4',threads=4,spin_us=50,warmup=2.,measure=6.)
+ assert 'skew_tick=1' not in Path('/proc/cmdline').read_text().split(),'demo requires aligned ticks'
+ digest=final.sha(a.corrected_binary)
+ print('Linux',os.uname().release,' | scx_cohort SHA256',digest,'(binary of the reported results)' if digest==final.CORRECTED else '(new build, not the binary of the reported results)',flush=True)
  print('IDENTICAL arms: four spin-barrier workers + four CPU competitors; affinity1-4;10140 iters/round; 2s warmup+6s untraced. Controller/loader/monitor/main threads CPU0.',flush=True)
  print('Columns: W CPU / C CPU = share of the 4 CPUs used by workers / competitors.  rounds/s = barrier rounds completed by the workers per second.  C Giter/s = competitor loop iterations per second (billions).',flush=True)
  print('scheduler   time     W CPU  C CPU     rounds/s   C Giter/s',flush=True)

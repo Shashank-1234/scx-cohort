@@ -3,7 +3,7 @@
   "final_matrix": true,
   "experiment": "final-CG",
   "prereg": "../PREREG.md",
-  "scheduler_binary": "/opt/gangsched/final-controls/corrected",
+  "scheduler_binary": "/opt/gangsched/bin/scx_cohort",
   "seed": 20261210,
   "reps": 5,
   "per_arm_warmup_s": 5,

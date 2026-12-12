@@ -377,7 +377,7 @@ def batch_run(spec_path, name, out_path, mode):
     out=Path(out_path);out.mkdir(parents=True,exist_ok=True)
     if (out/'arms.jsonl').exists(): raise ValueError('refusing to overwrite batch')
     scheduler=Path(spec['scheduler_binary'])
-    if hashlib.sha256(scheduler.read_bytes()).hexdigest()!=CORRECTED_SHA: raise ValueError('wrong preserved scheduler binary hash')
+    scheduler_sha=hashlib.sha256(scheduler.read_bytes()).hexdigest()  # recorded; CORRECTED_SHA is the binary of the reported results
     state_path=Path('/sys/kernel/sched_ext/state')
     if state_path.read_text().strip()!='disabled': raise RuntimeError('scheduler already active; refusing to replace it')
     # Adapter resolves workload configuration before the measured child is created.
@@ -394,7 +394,7 @@ def batch_run(spec_path, name, out_path, mode):
     initial_event=event.read_text().strip() if event.exists() else None
     k3s=subprocess.run(['systemctl','is-active','k3s'],capture_output=True,text=True).stdout.strip()
     meta={'schema':SCHEMA,'batch':batch,'params_used':params,'mode':mode,'kernel':os.uname().release,
-          'cmdline':Path('/proc/cmdline').read_text().strip(),'scheduler_binary':str(scheduler),'scheduler_sha256':CORRECTED_SHA,
+          'cmdline':Path('/proc/cmdline').read_text().strip(),'scheduler_binary':str(scheduler),'scheduler_sha256':scheduler_sha,'reported_results_scheduler_sha256':CORRECTED_SHA,
           'workload_config':config,'collector_affinity':sorted(os.sched_getaffinity(0)), 'seed':spec['seed'],
           'k3s_before':k3s,'root_bpf_print_event_before':initial_event,'arm_order':[],
           'src_id':Path('/opt/gangsched/src/SRC_ID').read_text().strip(),
@@ -475,7 +475,7 @@ def batch_run(spec_path, name, out_path, mode):
                         st=state_path.read_text().strip()
                         ops=Path('/sys/kernel/sched_ext/root/ops')
                         return st+':'+(ops.read_text().strip() if ops.exists() else '') if sched_proc.poll() is None else 'loader_exited:'+st
-                    save(d/'arm.json',{'scheduler_flags':scheduler_flags,'scheduler_binary_sha256':CORRECTED_SHA,
+                    save(d/'arm.json',{'scheduler_flags':scheduler_flags,'scheduler_binary_sha256':scheduler_sha,
                                       'competitor_identity':comp_identity,'frequency':final_support.frequency() if spec.get('final_matrix') else meta['frequency'],'class':'B','policy':batch['knob']})
                     if spec.get('per_arm_warmup_s',0):
                         if arm.get('workload',True):

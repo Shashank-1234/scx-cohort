@@ -46,12 +46,12 @@ for j,(label,pats,col) in enumerate([('Independent',['WWCC','CCWW','WCWC','CWCW'
   y=.879-i*.035
   if j==0:ax.text(.018,y+.01,f'CPU{i+1}',va='center',fontsize=7.4)
   for k,ch in enumerate(pat):ax.add_patch(Rectangle((x+k*.071,y),.068,.022,fc=col if ch=='W' else LIGHT,ec='none'))
-ax.text(.5,.735,'Color: workers; gray: competitors. Schematic, not data.',ha='center',fontsize=7.1)
+ax.text(.5,.735,'Color: workers; gray: tenants. Schematic, not data.',ha='center',fontsize=7.1)
 ax.text(.015,.695,'(b) Shared preference, local decisions',fontsize=8.7,fontweight='bold')
 ax.text(.51,.650,'Runnable / waking task',ha='center',fontsize=7.6)
 arrow(ax,(.51,.641),(.51,.620))
 box(ax,.285,.545,.45,.073,'comm prefix or registered TGID?',size=7.2)
-box(ax,.025,.405,.405,.09,'Gang (workers) DSQ\nweighted virtual time',ORANGE,size=8)
+box(ax,.025,.405,.405,.09,'Worker DSQ\nweighted virtual time',ORANGE,size=8)
 box(ax,.535,.405,.405,.09,'Tenant (others) DSQ\nweighted virtual time',GRAY,size=8)
 arrow(ax,(.40,.545),(.23,.499),ORANGE);arrow(ax,(.62,.545),(.74,.499));ax.text(.18,.530,'match',fontsize=6.9,color=ORANGE);ax.text(.77,.530,'other',fontsize=6.9)
 box(ax,.30,.245,.625,.105,'Per-CPU dispatch\npreferred DSQ; other if no eligible task',size=7.8)
@@ -83,19 +83,19 @@ for i,arm in enumerate(['eevdf','ctick']):
  rr=rows(2,arm,'trace');p=np.array([sum(x['occupancy_ns'][str(k)] for x in rr)/sum(x['duration_s']*1e9 for x in rr) for k in range(5)]);assert np.isclose(p.sum(),1);left=0
  for k in range(5):ax.barh(1-i,p[k]*100,left=left,height=.47,color=shades[k],ec=COL[arm],lw=.5);left+=p[k]*100
  pooled_out.append(p.tolist())
-ax.set(xlim=(0,100),ylim=(-.6,1.6),yticks=[1,0],yticklabels=['EEVDF','scx_cohort'],xticks=[0,50,100],xlabel='Fraction of pooled capture time (%)',title='How many workers run together?');ax.tick_params(axis='y',length=0)
+ax.set(xlim=(0,100),ylim=(-.6,1.6),yticks=[1,0],yticklabels=['EEVDF','scx_cohort'],xticks=[0,50,100],xlabel='Fraction of pooled capture time (%)',title='Worker occupancy');ax.tick_params(axis='y',length=0)
 ax.legend(handles=[Patch(fc=shades[k],ec=GRAY,lw=.4,label=str(k)) for k in range(5)],loc='upper center',bbox_to_anchor=(.5,-.53),ncol=5,frameon=False,handlelength=.8,columnspacing=.6,handletextpad=.25,fontsize=7.5)
 M['panels']['B-occupancy']={'raw':[x['raw'] for arm in ['eevdf','ctick'] for x in rows(2,arm,'trace')],'metric':'sum bin nanoseconds / sum capture nanoseconds','aggregation':'pooled duration-weighted, each stack100%','fractions_by_arm':pooled_out}
 ax=fig.add_subplot(gs[1,1])
 for j,arm in enumerate(['eevdf','ctick']):
  v=vals(rows(2,arm,'trace'),'all_four_overlap_fraction',100);ax.scatter(v,j+np.linspace(-.10,.10,len(v)),s=22,c=COL[arm]);ax.plot([min(v),max(v)],[j,j],c=COL[arm],lw=1);ax.plot([np.median(v)]*2,[j-.22,j+.22],c=COL[arm],lw=2);ax.text(np.median(v)+1,j+.20,f'{np.median(v):.2f}%',fontsize=8.5,color=COL[arm]);register('B-full-overlap-'+arm,rows(2,arm,'trace'),'all_four_overlap_fraction')
 ax.set(xlim=(-2,59),ylim=(-.5,1.6),yticks=[0,1],yticklabels=['EEVDF','scx_cohort'],xlabel='All four / entire capture (%)',title='Full-worker overlap');grid(ax,'x');ax.tick_params(axis='y',length=0)
-fig.text(.5,.99,'Colored: workers; gray: competitors; white: other / idle. Actual sched_switch intervals.',ha='center',va='top',fontsize=8.5)
+fig.text(.5,.99,'Colored: workers; gray: tenants; white: other / idle. Scheduled residency from sched_switch events.',ha='center',va='top',fontsize=8.5)
 save(fig,'overlap')
 
 # 3. Simple allocation and useful-work bars; controls stay in the same compact rows.
 fig,axs=plt.subplots(1,3,figsize=(7,2.40),gridspec_kw={'width_ratios':[1.10,1.10,.72]});fig.subplots_adjust(left=.115,right=.99,bottom=.21,top=.88,wspace=.72)
-arms=['A0','E','Coff','Ctick'];names={'A0':'Worker\nstandalone','E':'EEVDF','Coff':'Shared queue,\nno coordination','Ctick':'scx_cohort'}
+arms=['A0','E','Coff','Ctick'];names={'A0':'Worker\nstandalone','E':'EEVDF','Coff':'Shared-queue\nbaseline','Ctick':'scx_cohort'}
 ax=axs[0]
 for i,a in enumerate(arms):
  for key,off,hatch in [('worker_share',-.15,None),('competitor_share',.15,'////')]:
@@ -107,7 +107,7 @@ ax.set(yticks=range(4),yticklabels=[names[a] for a in arms],xlim=(0,105),xticks=
 ax=axs[1];aa=['A0','E','Coff','Ctick']
 for i,a in enumerate(aa):
  v=vals(rows(1,a),'worker_efficiency',1e-6);med=np.median(v);ax.barh(i,med,height=.55,color=COL[a],alpha=.83);ax.plot([min(v),max(v)],[i]*2,c='black',lw=.65);ax.scatter(v,i+np.linspace(-.10,.10,len(v)),s=14,fc='white',ec=COL[a],zorder=3,lw=.7);ax.text(max(v)+24,i,f'{med:.1f}',va='center',fontsize=7.6)
-ax.set(yticks=range(4),yticklabels=[names[a] for a in aa],xlim=(-20,1200),xticks=[0,500,1000],xlabel='Million iterations / worker CPU-s',title='Useful work / CPU-s');ax.invert_yaxis();ax.tick_params(axis='y',length=0,labelsize=7.6);grid(ax,'x')
+ax.set(yticks=range(4),yticklabels=[names[a] for a in aa],xlim=(-20,1200),xticks=[0,500,1000],xlabel='Million iterations / worker CPU-s',title='Computational efficiency');ax.invert_yaxis();ax.tick_params(axis='y',length=0,labelsize=7.6);grid(ax,'x')
 ax=axs[2]
 for i,a in enumerate(['C0','E','Ctick']):
  v=vals(rows(1,a),'competitor_rate',1e-9);med=np.median(v);ax.barh(i,med,height=.55,color=COL[a],alpha=.83);ax.plot([min(v),max(v)],[i]*2,c='black',lw=.65);ax.scatter(v,i+np.linspace(-.10,.10,len(v)),s=12,fc='white',ec=COL[a],lw=.7,zorder=3)
@@ -118,11 +118,11 @@ save(fig,'efficiency')
 
 # 4. Intuitive grouped CG completion and CPU-cost bars, small synthetic support.
 fig,axs=plt.subplots(1,3,figsize=(7,2.25),gridspec_kw={'width_ratios':[1.1,1.1,.82]});fig.subplots_adjust(left=.07,right=.99,bottom=.19,top=.83,wspace=.52)
-for panel,key,ylab,title,limit in [(0,'normalized_worker_rate','Solo time / completion time','CG.B completion rate',(0,.62)),(1,'worker_cpu_s','Kernel CPU-seconds to finish','CG.B CPU cost',(0,85))]:
+for panel,key,ylab,title,limit in [(0,'normalized_worker_rate','Standalone time / completion time','CG.B normalized completion rate',(0,.62)),(1,'worker_cpu_s','Kernel CPU-seconds to finish','CG.B CPU cost',(0,85))]:
  ax=axs[panel]
  for i,p in enumerate(['active','passive']):
   for j,a in enumerate(['eevdf','ctick']):
-   v=vals(rows(3,a,'cg',p),key);x=i+(j-.5)*.30;med=np.median(v);ax.bar(x,med,width=.27,color=COL[a],alpha=.85);ax.plot([x]*2,[min(v),max(v)],c='black',lw=.65);ax.scatter(x+np.linspace(-.06,.06,5),v,s=16,fc='white',ec=COL[a],zorder=3,lw=.7);ax.text(x,med+(.045 if panel==0 else 3),f'{med:.3f}' if panel==0 else f'{med:.1f}',ha='center',fontsize=8.3)
+   v=vals(rows(3,a,'cg',p),key);x=i+(j-.5)*.30;med=np.median(v);ax.bar(x,med,width=.27,color=COL[a],alpha=.85);ax.plot([x]*2,[min(v),max(v)],c='black',lw=.65);ax.scatter(x+np.linspace(-.06,.06,5),v,s=16,fc='white',ec=COL[a],zorder=3,lw=.7);ax.text(x,max(v)+(.02 if panel==0 else 2),f'{med:.3f}' if panel==0 else f'{med:.1f}',ha='center',fontsize=8.3)
  if panel==1:
   for i,p in enumerate(['active','passive']):
    solo=vals(rows(3,'alone','cg',p),'worker_cpu_s');ax.hlines(np.median(solo),i-.39,i+.39,color=GREEN,ls='--',lw=1.2,zorder=4);ax.scatter(i+np.linspace(-.055,.055,5),solo,s=14,marker='s',fc='white',ec=GREEN,lw=.7,zorder=5)
@@ -131,8 +131,8 @@ ax=axs[2]
 for i,b in enumerate([1,4]):
  for j,a in enumerate(['E','Ctick']):
   v=vals(rows(b,a),'normalized_worker_rate');x=i+(j-.5)*.30;ax.bar(x,np.median(v),width=.27,color=COL[a],alpha=.85);ax.plot([x]*2,[min(v),max(v)],c='black',lw=.6);ax.scatter(x+np.linspace(-.06,.06,5),v,s=12,fc='white',ec=COL[a],zorder=3,lw=.7)
-ax.set(xticks=[0,1],xticklabels=['Spin','Block'],ylim=(-.025,.58),ylabel='Worker / same-mode solo rate',title='Synthetic support');grid(ax)
-fig.legend(handles=[Patch(fc=BLUE,label='EEVDF'),Patch(fc=ORANGE,label='scx_cohort'),Line2D([0],[0],color=GREEN,ls='--',marker='s',mfc='white',label='Solo CG CPU cost')],loc='upper center',bbox_to_anchor=(.5,1.02),ncol=3,frameon=False,fontsize=8)
+ax.set(xticks=[0,1],xticklabels=['Spin','Block'],ylim=(-.025,.58),ylabel='Worker rate / standalone rate',title='Synthetic workload');grid(ax)
+fig.legend(handles=[Patch(fc=BLUE,label='EEVDF'),Patch(fc=ORANGE,label='scx_cohort'),Line2D([0],[0],color=GREEN,ls='--',marker='s',mfc='white',label='Standalone CG CPU cost')],loc='upper center',bbox_to_anchor=(.5,1.02),ncol=3,frameon=False,fontsize=8)
 cg=[x for p in ['active','passive'] for a in ['eevdf','ctick'] for x in rows(3,a,'cg',p)];syn=[x for b in [1,4] for a in ['E','Ctick'] for x in rows(b,a)]
 for p,rr,key in [('C-completion',cg,'normalized_worker_rate'),('C-CPU-cost',cg,'worker_cpu_s'),('C-CG-share-W',cg,'worker_share'),('C-CG-share-C',cg,'competitor_share'),('C-synthetic-rate',syn,'normalized_worker_rate'),('C-synthetic-share',syn,'worker_share')]:register(p,rr,key)
 register('C-CPU-cost-solo',[x for p in ['active','passive'] for x in rows(3,'alone','cg',p)],'worker_cpu_s')
@@ -148,16 +148,16 @@ for a in ['Ctick','Cboundary']:
  for i in range(5):ax.plot([0,1],[u[i],v[i]],c=COL[a],lw=.6,alpha=.25)
  ax.plot([0,1],[np.median(u),np.median(v)],c=COL[a],lw=2)
  for x,vs in [(0,u),(1,v)]:ax.scatter(x+np.linspace(-.035,.035,5),vs,s=20,fc='white',ec=COL[a],lw=.8,zorder=3)
-ax.set(xticks=[0,1],xticklabels=['Aligned ticks','Staggered ticks'],xlim=(-.18,1.18),ylim=(.42,.53),ylabel='Worker / same-boot solo rate',title='Throughput ordering reverses');grid(ax)
+ax.set(xticks=[0,1],xticklabels=['Aligned ticks','Staggered ticks'],xlim=(-.18,1.18),ylim=(.42,.53),ylabel='Worker rate / standalone rate',title='Throughput by tick condition');grid(ax)
 register('D-throughput',allrows,'normalized_worker_rate')
 ax=axs[1];conditions=[]
 for i,boot in enumerate(['aligned','skewed']):
  for j,a in enumerate(['ctick','boundary']):
   condition=boot+'_'+a;rr=[r for r in S if r['condition']==condition];v=np.array([float(r['assembly_median_ns'])/1000 for r in rr]);x=i+(j-.5)*.30;med=np.median(v)
-  ax.bar(x,med,width=.27,color=COL[a],alpha=.85);ax.plot([x]*2,[min(v),max(v)],c='black',lw=.7);ax.scatter(x+np.linspace(-.06,.06,5),v,s=19,fc='white',ec=COL[a],lw=.8,zorder=3);ax.text(x,med+45,f'{med:.1f}' if med<10 else f'{med:.0f}',ha='center',fontsize=8.5)
+  ax.bar(x,med,width=.27,color=COL[a],alpha=.85);ax.plot([x]*2,[min(v),max(v)],c='black',lw=.7);ax.scatter(x+np.linspace(-.06,.06,5),v,s=19,fc='white',ec=COL[a],lw=.8,zorder=3);ax.text(x,med/2 if med>100 else med+45,f'{med:.1f}' if med<10 else f'{med:.0f}',ha='center',va='center' if med>100 else 'baseline',color='white' if med>100 else 'black',fontsize=8.5)
   conditions.append({'condition':condition,'capture_ids':[r['capture_id'] for r in rr],'capture_medians_us':v.tolist(),'median_us':float(med),'success':sum(int(r['assembly_success']) for r in rr),'interrupted':sum(int(r['assembly_interrupted']) for r in rr),'right_censored':sum(int(r['assembly_right_censored']) for r in rr),'clipped_prefix_ns':[int(r['assembly_clipped_prefix_ns']) for r in rr]})
-ax.set(xticks=[0,1],xticklabels=['Aligned ticks','Staggered ticks'],ylim=(-60,1180),yticks=[0,500,1000],ylabel='Assembly time (µs)',title='Exploratory: zero to four workers');grid(ax)
-fig.legend(handles=[Patch(fc=ORANGE,label='Ctick: local tick enforcement'),Patch(fc=PURPLE,label='Boundary-only: explicit preemption (-b)')],loc='upper center',bbox_to_anchor=(.5,1.02),ncol=2,frameon=False,fontsize=8.4)
+ax.set(xticks=[0,1],xticklabels=['Aligned ticks','Staggered ticks'],ylim=(-60,1180),yticks=[0,500,1000],ylabel='Assembly time (µs)',title='Worker assembly time (exploratory)');grid(ax)
+fig.legend(handles=[Patch(fc=ORANGE,label='Ctick: local tick enforcement'),Patch(fc=PURPLE,label='Cboundary: explicit boundary preemption (-b)')],loc='upper center',bbox_to_anchor=(.5,1.02),ncol=2,frameon=False,fontsize=8.4)
 M['panels']['D-assembly']={'exploratory':True,'source':'audit-supplement/scripts/02_assembly.py','definition':'End of maximal N=0 run to first N=4; interrupted on return0; right-censored at capture end; clipped prefix opens no episode','conditions':conditions,'not_metrics':['window-relative enforcement delay','phase-relative skew','stale-kick proof'],'supplement':'audit-supplement/results/assembly_episodes.csv'}
 save(fig,'tick-interaction')
 (H/'panel-to-run.json').write_text(json.dumps(M,indent=2)+'\n')
