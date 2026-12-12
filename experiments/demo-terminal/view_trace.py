@@ -40,9 +40,9 @@ def render(path,checker,color=False):
  print(f">>> {display_arm(meta['arm'])}: all four workers on CPUs simultaneously for {result['all_four_overlap_fraction']*100:.1f}% of the 2 s trace.")
  return result
 if __name__=='__main__':
- a=argparse.ArgumentParser();a.add_argument('capture',nargs='+',type=Path);a.add_argument('--checker',type=Path,required=True);a.add_argument('--color',action='store_true');a.add_argument('--animate',action='store_true');a.add_argument('--speed',type=float,default=.05,help='original trace seconds per wall second (default .05 =20x slow)');a.add_argument('--wall-limit',type=float,default=60,help='wall seconds per capture, including pauses');a.add_argument('--paused',action='store_true');v=a.parse_args()
+ a=argparse.ArgumentParser();a.add_argument('capture',nargs='+',type=Path);a.add_argument('--checker',type=Path,required=True);a.add_argument('--color',action='store_true');a.add_argument('--animate',action='store_true');a.add_argument('--speed',type=float,default=.05,help='original trace seconds per wall second (default .05 =20x slow)');a.add_argument('--wall-limit',type=float,default=None,help='optional wall seconds per capture (default: unlimited)');a.add_argument('--paused',action='store_true');v=a.parse_args()
  for p in v.capture:
   if v.animate:
    from observer import Playback,play,positive
-   play(Playback.load(p,v.checker),v.color,positive(str(v.speed)),positive(str(v.wall_limit)),v.paused)
+   play(Playback.load(p,v.checker),v.color,positive(str(v.speed)),positive(str(v.wall_limit)) if v.wall_limit is not None else None,v.paused)
   else:render(p,v.checker,v.color)

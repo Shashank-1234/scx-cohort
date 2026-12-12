@@ -53,8 +53,7 @@ def plain_summary(O,color=False):
  return '\n'.join(out)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--color',action='store_true');ap.add_argument('--animate',action='store_true',help='play fresh validated traces on host after VM cleanup');from observer import positive
- ap.add_argument('--playback-speed',type=positive,default=.05,help='original trace seconds per wall second');ap.add_argument('--playback-limit',type=positive,default=60,help='maximum wall seconds per capture, including pause');a=ap.parse_args()
- if a.playback_limit>90:ap.error('--playback-limit must be <=90 for a bounded recording')
+ ap.add_argument('--playback-speed',type=positive,default=.05,help='original trace seconds per wall second');ap.add_argument('--playback-limit',type=positive,default=None,help='accepted but ignored; the presenter controls playback (Space, n, q)');a=ap.parse_args()
  rid=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_terminal';O=B/'results'/rid;O.mkdir(parents=True);remote='/opt/gangsched/demo-terminal/'+rid
  started=time.monotonic();events=[];active=None;ok=False;summary=None
  from pinned_sources import verify
@@ -139,10 +138,7 @@ print('targeted abort cleanup complete')
    for arm in ['eevdf','ctick']:
     model=Playback.load(O/'guest/traces/pair'/arm,ROOT/'src/env/guest/trace_check.py')
     (P/(arm+'-final.txt')).write_text(model.frame(model.end)+'\n')
-    remaining=285-(time.monotonic()-started)
-    if remaining<=0:
-     playback_outcome='recording_budget';break
-    results.append({'arm':arm,**play(model,a.color,a.playback_speed,min(a.playback_limit,remaining))})
+    results.append({'arm':arm,**play(model,a.color,a.playback_speed)})
   except KeyboardInterrupt:
    playback_outcome='interrupted';raise
   except BaseException:
@@ -153,5 +149,4 @@ print('targeted abort cleanup complete')
    (O/'timing.json').write_text(json.dumps(timing,indent=2)+'\n')
    show(f'Complete recording workflow {total:.2f}s | VM already restored to {initial}',a.color)
    if summary:print(summary,flush=True)
-  assert total<300,'recording workflow exceeded five minutes'
 if __name__=='__main__':main()

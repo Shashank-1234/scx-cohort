@@ -38,7 +38,7 @@ python3 experiments/demo-terminal/run.py --color
 python3 experiments/demo-terminal/run.py --color --animate
 ```
 
-The demonstration runs four spin-barrier workers and four tenants on CPUs 1–4, first under EEVDF, then under scx_cohort. It prints live counters, 80 ms CPU timelines from `sched_switch` traces, and cleanup checks. It starts the VM if it is stopped, unloads scx_cohort, and returns the VM to its initial state. Duration: approximately 1 min; approximately 130 s with `--animate`.
+The demonstration runs four spin-barrier workers and four tenants on CPUs 1–4, first under EEVDF, then under scx_cohort. It prints live counters, 80 ms CPU timelines from `sched_switch` traces, and cleanup checks. It starts the VM if it is stopped, unloads scx_cohort, and returns the VM to its initial state. Duration: approximately 1 min; playback duration depends on speed and presenter input.
 With `--animate`, the host plays back the freshly recorded traces after the VM is restored. Playback is offline and needs an interactive terminal.
 
 | Key or option | Function |
@@ -47,7 +47,7 @@ With `--animate`, the host plays back the freshly recorded traces after the VM i
 | `n` | Pause and advance to the next `sched_switch` timestamp. |
 | `q` | Stop the current capture and go to the next capture. |
 | `--playback-speed S` | Trace seconds per wall-clock second (default `0.05`, 20 times slower than real time). |
-| `--playback-limit L` | Maximum wall-clock seconds per capture, including pauses (default `60`, maximum `90`). |
+| `--playback-limit L` | Accepted but ignored. Playback has no wall-clock limit. |
 
 ## Repository navigation
 

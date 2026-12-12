@@ -97,8 +97,8 @@ def positive(value):
     return v
 
 
-def play(model,color=False,speed=.05,wall_limit=60,paused=False):
-    """Bounded playback; restores termios/cursor/screen even on Ctrl-C or error."""
+def play(model,color=False,speed=.05,wall_limit=None,paused=False):
+    """Playback; restores termios/cursor/screen even on Ctrl-C or error."""
     started=time.monotonic();at=model.begin;anchor=started;base=at;steps=pauses=0;reason='complete'
     if not sys.stdout.isatty():
         print('No interactive terminal: static playback endpoint only; no animation or sleeps.')
@@ -116,8 +116,8 @@ def play(model,color=False,speed=.05,wall_limit=60,paused=False):
             frame=model.frame(at,width=width,color=color,paused=paused,speed=speed)
             sys.stdout.write('\033[H'+'\n'.join(line+'\033[K' for line in frame.splitlines())+'\033[J');sys.stdout.flush()
             if at==model.end:break
-            if now-started>=wall_limit:reason='wall_limit';break
-            ready=select.select([fd] if fd is not None else [],[],[],min(.05,wall_limit-(now-started)))[0]
+            if wall_limit is not None and now-started>=wall_limit:reason='wall_limit';break
+            ready=select.select([fd] if fd is not None else [],[],[],(.05 if wall_limit is None else min(.05,wall_limit-(now-started))))[0]
             if ready:
                 keys=os.read(fd,32).decode(errors='ignore')
                 for key in keys:

@@ -83,6 +83,8 @@ python3 experiments/demo-terminal/view_trace.py --animate --checker src/env/gues
   experiments/demo-terminal/results/<UTC>_terminal/guest/traces/pair/ctick
 ```
 
+Playback has no wall-clock limit by default. Space pauses/resumes, `n` steps, and `q` skips the current capture. Use `--wall-limit` for an optional timeout.
+
 Without an interactive terminal, playback shows only the final state of each capture.
 
 ## Reproduction status
