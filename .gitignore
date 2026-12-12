@@ -29,6 +29,7 @@ __pycache__/
 !/experiments/demo-terminal/*.py
 !/experiments/demo-terminal/*.sh
 !/experiments/demo-terminal/README.md
+!/experiments/README.md
 
 # Fig. 2 sweep scripts: local only (redundant with src/; removed from upstream 2026-12-11).
 /gang-scheduling-figs/
@@ -43,6 +44,7 @@ __pycache__/
 # Report figures 1-5: generator, its exact inputs and the five PDFs. Not the report itself.
 !/final_report/
 /final_report/*
+!/final_report/README.md
 !/final_report/make_figures.py
 !/final_report/requirements.txt
 !/final_report/data/
