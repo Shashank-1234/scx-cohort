@@ -91,12 +91,12 @@ Without an interactive terminal, playback shows only the final state of each cap
 
 | Procedure | Status |
 |---|---|
-| `setup` on a new VM | Not tested from a fresh checkout. The individual targets are tested on an existing VM. The kernel installation of the `kernel` target is not tested. On the existing VM, a new build gave the SHA-256 of the binary of the reported results. |
-| Demonstration with the new build | Tested on an existing VM. |
-| Synthetic smoke test (`p10-smoke`) | Tested on an existing VM. |
+| `setup` on a new VM | Tested from a fresh clone on a new VM, including the kernel installation. Not tested on a host without Homebrew, Lima or uv, or with an empty Lima image cache. The new build had a different SHA-256 from the binary of the reported results. |
+| Demonstration with the new build | Tested on a new VM, with and without `--animate`. |
+| Synthetic smoke test (`p10-smoke`) | Tested on a new VM. |
 | Final synthetic harness (`SET=final`) | Not reproducible from this repository: requires the preserved binaries and the final manifest. |
-| Trace capture (`cohort-trace`) | Tested on an existing VM. |
-| CG smoke test with the new build | Tested on an existing VM. |
+| Trace capture (`cohort-trace`) | Tested on a new VM. |
+| CG smoke test with the new build | Tested on a new VM. |
 | CG full run | Not run with this command. The report's CG data come from the same arms, repetitions and seed. |
 | Figure regeneration | Tested from a clean clone on macOS. See [`final_report/README.md`](../final_report/README.md). |
 

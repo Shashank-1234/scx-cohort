@@ -14,8 +14,6 @@ scx_cohort does not reserve CPU shares, does not guarantee that workers run at t
 | Guest kernel | `6.17.0-41-generic`. The demonstration, the CG harness and the trace collector stop on any other kernel. The pinned image boots `6.17.0-40-generic`; `setup` installs `6.17.0-41`. |
 | Network | `cloud-images.ubuntu.com`, `ports.ubuntu.com`, `github.com` (Linux v6.17 sources), `www.nas.nasa.gov` (NAS NPB). |
 
-Limitation: `setup` on a new VM, including the kernel installation, is not tested from a fresh checkout. Each target is tested on an existing VM.
-
 ## Install and build
 
 Run all commands from the repository root.
